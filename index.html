@@ -955,6 +955,23 @@
     }
 
     /* ---------- EDUCATION ---------- */
+    .edu-section {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 70px;
+    }
+    .edu-section::before {
+      content: '';
+      position: absolute;
+      bottom: -140px; right: -140px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .edu-section .section-head,
+    .edu-grid { position: relative; z-index: 2; }
     .edu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1438,7 +1455,7 @@
     .footer-bottom span { color: var(--primary); }
 
     /* ---------- CERTIFICATIONS ---------- */
-    .cert-section { padding-top: 0; }
+    .cert-section { padding-top: 70px; }
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -2135,7 +2152,7 @@
   </section>
 
   <!-- ========== EDUCATION ========== -->
-  <section id="education" class="section-padding">
+  <section id="education" class="section-padding edu-section on-dark">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-label">Academic Foundation</span>
