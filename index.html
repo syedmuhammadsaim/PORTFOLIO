@@ -241,7 +241,9 @@
     /* ---------- HERO ---------- */
     .hero {
       position: relative;
-      padding: 64px 0 96px;
+      padding: 24px 0 96px;
+    }
+    .hero .row { align-items: flex-start !important; }
       overflow: hidden;
       background: var(--bg);
     }
@@ -623,7 +625,7 @@
       50% { transform: translateY(-10px); }
     }
     @media (max-width: 991px) {
-      .hero { padding: 44px 0 72px; text-align: center; }
+      .hero { padding: 20px 0 72px; text-align: center; }
       .hero-title .emerald-line { margin-left: auto; margin-right: auto; }
       .hero-desc { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
