@@ -1616,32 +1616,18 @@
     }
     .modal-body ul li { margin-bottom: 5px; }
     .modal-footer { border-top: 1px solid var(--border); padding: 16px 26px; }
-    .modal-preview-strip {
-      background: linear-gradient(150deg, #0e1713 0%, #16231d 55%, #1b2b24 100%);
+    .modal-shot {
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
       overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 20px;
+      line-height: 0;
     }
-    .modal-preview-strip::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(16,185,129,0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16,185,129,0.07) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    .modal-preview-strip i {
-      font-size: 4rem;
-      color: var(--primary);
-      position: relative;
-      z-index: 2;
-      filter: drop-shadow(0 10px 24px rgba(16,185,129,0.4));
+    .modal-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     /* ---------- REVEAL ANIMATIONS ---------- */
@@ -2444,24 +2430,24 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div class="modal-preview-strip" aria-hidden="true">
-            <i class="bi bi-globe2"></i>
+          <div class="modal-shot">
+            <img src="assets/images/ngeos.png" alt="NGEOS NGO platform home page preview" loading="lazy" onerror="this.parentElement.remove()">
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
-          <p>NGEOS is an NGO and welfare platform built with ASP.NET Core MVC, Entity Framework Core, and SQL Server. It is live on MonsterASP.NET with a Let's Encrypt SSL certificate.</p>
+          <p>NGEOS is an NGO and welfare platform built with ASP.NET Core MVC (.NET 10), Entity Framework Core, and SQL Server. It runs live on MonsterASP.NET with a Let's Encrypt SSL certificate.</p>
           <h5><i class="bi bi-stars"></i> Key Features</h5>
           <ul>
-            <li>Dynamic charity campaigns and a smart Zakat calculator</li>
-            <li>Instant digital donations with receipts</li>
-            <li>Full admin portal for managing campaigns and donations</li>
-            <li>Google OAuth 2.0 sign-in and cookie authentication</li>
-            <li>Firebase phone SMS OTP verification</li>
-            <li>Responsive Bootstrap 5 design and a standalone Windows desktop app</li>
+            <li>Charity campaigns, Zakat management, and volunteer enrolment</li>
+            <li>Online donations through four payment gateways: Safepay, JazzCash, Easypaisa, and PayFast</li>
+            <li>Print-ready PDF donation receipts sent by email</li>
+            <li>Autonomous AI assistant powered by Groq (Llama 3.3) and Google Gemini 2.0 Flash</li>
+            <li>SignalR real-time alerts and an admin control center for campaigns and donations</li>
+            <li>Google OAuth 2.0 sign-in, PBKDF2 hashed passwords, and cookie plus JWT authentication</li>
           </ul>
           <h5><i class="bi bi-code-square"></i> Technologies</h5>
-          <p>ASP.NET Core MVC (.NET 10) · C# · Entity Framework Core · SQL Server · Bootstrap 5 · Google OAuth · Firebase</p>
+          <p>ASP.NET Core MVC (.NET 10) · C# · Entity Framework Core · SQL Server · Python FastAPI · Groq · Gemini AI · SignalR · Bootstrap 5 · Google OAuth</p>
           <h5><i class="bi bi-bullseye"></i> Project Purpose</h5>
-          <p>Built to help NGOs and welfare organizations manage campaigns, donations, and records in one secure, easy-to-use platform.</p>
+          <p>Built to help NGOs and welfare organizations run campaigns, collect donations, and keep records in one secure platform.</p>
         </div>
         <div class="modal-footer">
           <a href="https://github.com/syedmuhammadsaim/NGEOS" target="_blank" rel="noopener" class="btn-ghost">
@@ -2484,8 +2470,8 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div class="modal-preview-strip" aria-hidden="true">
-            <i class="bi bi-file-earmark-code"></i>
+          <div class="modal-shot">
+            <img src="assets/images/code-scope.png" alt="CODE-SCOPE project analyzer home page preview" loading="lazy" onerror="this.parentElement.remove()">
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
           <p>CODE-SCOPE is a ZIP and GitHub project analyzer built with Python and FastAPI. Upload a ZIP file up to 150 MB or paste a public GitHub repository URL.</p>
@@ -2524,8 +2510,8 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div class="modal-preview-strip" aria-hidden="true">
-            <i class="bi bi-diagram-3"></i>
+          <div class="modal-shot">
+            <img src="assets/images/map-mind.png" alt="MAP-MIND diagram workspace home page preview" loading="lazy" onerror="this.parentElement.remove()">
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
           <p>MAP-MIND is a visual planning and diagram generation workspace built with React 19 and ASP.NET Core Web API (.NET 10), with Gemini AI for diagram generation.</p>
@@ -2564,22 +2550,22 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div class="modal-preview-strip" aria-hidden="true">
-            <i class="bi bi-chat-dots"></i>
+          <div class="modal-shot">
+            <img src="assets/images/aiden.png" alt="AIDEN AI chat assistant home screen preview" loading="lazy" onerror="this.parentElement.remove()">
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
-          <p>AIDEN is a multi-provider AI chat assistant built with React and hosted on Firebase. It gives fast, reliable answers with streaming replies and optional Google sign-in for cloud-synced chat history.</p>
+          <p>AIDEN is a multi-provider AI chat assistant built with React 19 and hosted on Firebase. It gives fast, reliable answers with streaming replies and optional Google sign-in for cloud-synced chat history.</p>
           <h5><i class="bi bi-stars"></i> Key Features</h5>
           <ul>
             <li>Google Gemini first, with automatic Groq and OpenRouter fallback</li>
             <li>Streaming replies with configurable model, system prompt, temperature, and verbosity</li>
-            <li>Google sign-in with owner-only Firestore security rules</li>
-            <li>History sidebar with search, date groups, rename, delete, and clear</li>
+            <li>Optional Google sign-in with cloud-synced chat history</li>
+            <li>History sidebar with search, date groups, rename, delete, and clear all</li>
             <li>Incognito mode, themes, Markdown and code highlighting</li>
             <li>Edit, resend, regenerate, and stop reply controls</li>
           </ul>
           <h5><i class="bi bi-code-square"></i> Technologies</h5>
-          <p>React · JavaScript · Firebase Hosting · Google Authentication · Firestore · Gemini AI · Groq · OpenRouter</p>
+          <p>React 19 · JavaScript · Firebase Hosting · Google Authentication · Firestore · Gemini AI · Groq · OpenRouter</p>
           <h5><i class="bi bi-bullseye"></i> Project Purpose</h5>
           <p>Built to provide a dependable AI chat workspace that stays online even when one AI provider is busy, with private, synced history for each user.</p>
         </div>
@@ -2604,8 +2590,8 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div class="modal-preview-strip" aria-hidden="true">
-            <i class="bi bi-mic"></i>
+          <div class="modal-shot">
+            <img src="assets/images/ryder-callix.png" alt="RYDER-CALLIX voice assistant start screen preview" loading="lazy" onerror="this.parentElement.remove()">
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
           <p>RYDER-CALLIX is a real-time voice assistant built with a React PWA frontend and a FastAPI Python backend. Users speak into the microphone and get natural voice answers with live captions.</p>
