@@ -3031,9 +3031,13 @@
             // When the card goes around in circles, the rope winds into a coil around the anchor.
             const W = woundAngle;
             const absW = Math.abs(W);
-            const coilRadius = 11;
+            const coilRadius = 12;
             const thetaEnd = Math.atan2(dy, dx);
             const thetaStart = thetaEnd - W;
+            // Loops stack sideways (not outward) so coiling never eats the free rope length.
+            const perpX = -Math.sin(thetaEnd);
+            const perpY = Math.cos(thetaEnd);
+            const sideSign = W >= 0 ? 1 : -1;
             const samples = Math.max(1, Math.ceil(absW / 0.3));
             let d = 'M ' + ax.toFixed(1) + ' ' + ay.toFixed(1);
             let coilEndX = ax, coilEndY = ay;
@@ -3041,11 +3045,11 @@
               const p = i / samples;
               const twisted = absW * p;
               const angle = thetaStart + W * p;
-              const baseRadius = coilRadius * Math.min(1, twisted / 0.85);
-              const layer = Math.min(2.5, twisted / (2 * Math.PI));
-              const rr = baseRadius + layer * 5.2;
-              const x = ax + Math.cos(angle) * rr;
-              const y = ay + Math.sin(angle) * rr;
+              const rr = coilRadius * Math.min(1, twisted / 0.85);
+              const turn = Math.min(3, twisted / (2 * Math.PI));
+              const sideOffset = turn * 2.4 * sideSign;
+              const x = ax + Math.cos(angle) * rr + perpX * sideOffset;
+              const y = ay + Math.sin(angle) * rr + perpY * sideOffset;
               d += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
               coilEndX = x;
               coilEndY = y;
@@ -3151,7 +3155,7 @@
           if (!dragging || e.pointerId !== activePointer) return;
           let dx = e.clientX - startX;
           let dy = e.clientY - startY;
-          const limit = Math.max(70, Math.min(window.innerWidth, window.innerHeight) * 0.28);
+          const limit = Math.max(80, Math.min(window.innerWidth, window.innerHeight) * 0.36);
           const distance = Math.sqrt(dx * dx + dy * dy);
           if (distance > limit) {
             const ratio = limit / distance;
