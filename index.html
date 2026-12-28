@@ -453,7 +453,7 @@
       height: 100%;
       overflow: visible;
       pointer-events: none;
-      z-index: 1;
+      z-index: 3;
       opacity: 0;
       transition: opacity 0.18s ease;
       filter: drop-shadow(0 6px 10px rgba(16, 185, 129, 0.22));
@@ -3001,6 +3001,8 @@
         let curX = 0, curY = 0;
         let snapTimer = null;
         let releasedAt = 0;
+        let woundAngle = 0;
+        let prevDragAngle = null;
 
         /* Rope that ties the card to its home spot while it is moved */
         const heroVisual = idCard.closest('.hero-visual');
@@ -3026,13 +3028,37 @@
           const dx = bx - ax, dy = by - ay;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (allowShow && dist > 6) {
-            const bow = Math.min(18, dist * 0.14);
-            const nx = dist ? -dy / dist : 0;
-            const ny = dist ? dx / dist : 0;
-            const cx = (ax + bx) / 2 + nx * bow;
-            const cy = (ay + by) / 2 + ny * bow;
-            const d = 'M ' + ax.toFixed(1) + ' ' + ay.toFixed(1) +
-              ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
+            // When the card goes around in circles, the rope winds into a coil around the anchor.
+            const W = woundAngle;
+            const absW = Math.abs(W);
+            const coilRadius = 11;
+            const thetaEnd = Math.atan2(dy, dx);
+            const thetaStart = thetaEnd - W;
+            const samples = Math.max(1, Math.ceil(absW / 0.3));
+            let d = 'M ' + ax.toFixed(1) + ' ' + ay.toFixed(1);
+            let coilEndX = ax, coilEndY = ay;
+            for (let i = 1; i <= samples; i++) {
+              const p = i / samples;
+              const twisted = absW * p;
+              const angle = thetaStart + W * p;
+              const baseRadius = coilRadius * Math.min(1, twisted / 0.85);
+              const layer = Math.min(2.5, twisted / (2 * Math.PI));
+              const rr = baseRadius + layer * 5.2;
+              const x = ax + Math.cos(angle) * rr;
+              const y = ay + Math.sin(angle) * rr;
+              d += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
+              coilEndX = x;
+              coilEndY = y;
+            }
+            // Free rope part: from the coil end to the lanyard on the card
+            const fx = bx - coilEndX, fy = by - coilEndY;
+            const fdist = Math.sqrt(fx * fx + fy * fy);
+            const bow = Math.min(18, fdist * 0.14);
+            const nx = fdist ? -fy / fdist : 0;
+            const ny = fdist ? fx / fdist : 0;
+            const cx = (coilEndX + bx) / 2 + nx * bow;
+            const cy = (coilEndY + by) / 2 + ny * bow;
+            d += ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
               ' ' + bx.toFixed(1) + ' ' + by.toFixed(1);
             ropeStrap.setAttribute('d', d);
             ropeStitch.setAttribute('d', d);
@@ -3110,6 +3136,8 @@
           curX = 0;
           curY = 0;
           releasedAt = 0;
+          woundAngle = 0;
+          prevDragAngle = null;
           window.clearTimeout(snapTimer);
           window.clearTimeout(ropeHideTimer);
           idCard.classList.remove('snapping');
@@ -3132,6 +3160,24 @@
           }
           curX = dx;
           curY = dy;
+          // Track the direction of the card around the anchor so circles wind the rope.
+          if (distance > 14) {
+            const dragAngle = Math.atan2(dy, dx);
+            if (prevDragAngle !== null) {
+              let delta = dragAngle - prevDragAngle;
+              while (delta > Math.PI) delta -= Math.PI * 2;
+              while (delta < -Math.PI) delta += Math.PI * 2;
+              if (Math.abs(delta) < 1.2) {
+                woundAngle += delta;
+                const maxWound = Math.PI * 12;
+                if (woundAngle > maxWound) woundAngle = maxWound;
+                if (woundAngle < -maxWound) woundAngle = -maxWound;
+              }
+            }
+            prevDragAngle = dragAngle;
+          } else {
+            prevDragAngle = null;
+          }
           renderCard();
         });
 
