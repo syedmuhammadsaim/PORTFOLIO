@@ -9,6 +9,7 @@
   <meta property="og:title" content="SYED MUHAMMAD SAIM | Full Stack & AI Developer">
   <meta property="og:description" content="Premium portfolio of Syed Muhammad Saim – Full Stack Developer & AI Developer.">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/vendor/fonts/inter.css">
@@ -206,8 +207,20 @@
       letter-spacing: -0.02em;
       color: var(--text);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
     }
     .navbar-brand span { color: var(--primary); }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      margin-right: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(16,185,129,0.35);
+      transition: transform var(--transition);
+    }
+    .navbar-brand:hover .brand-logo { transform: rotate(-6deg) scale(1.05); }
     .nav-link {
       font-weight: 500;
       font-size: 0.9rem;
@@ -1414,8 +1427,12 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--text-light);
+      display: flex;
+      align-items: center;
     }
     .footer-name span { color: var(--primary); }
+    .footer-logo { width: 32px; height: 32px; margin-right: 9px; }
+    .footer-role { padding-left: 41px; }
     .footer-role {
       font-size: 0.8rem;
       color: var(--text-light-muted);
@@ -1694,7 +1711,10 @@
   <!-- ========== NAVBAR ========== -->
   <nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
     <div class="container">
-      <a class="navbar-brand" href="#home">SYED MUHAMMAD SAIM<span>.</span></a>
+      <a class="navbar-brand" href="#home">
+        <img src="assets/images/logo.svg" alt="SMS logo" class="brand-logo">
+        SYED MUHAMMAD SAIM<span>.</span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
         <i class="bi bi-list" style="font-size: 1.8rem; color: var(--text);"></i>
       </button>
@@ -2386,7 +2406,10 @@
     <div class="container">
       <div class="footer-row">
         <div class="footer-identity">
-          <div class="footer-name">SYED MUHAMMAD SAIM<span>.</span></div>
+          <div class="footer-name">
+            <img src="assets/images/logo.svg" alt="SMS logo" class="brand-logo footer-logo">
+            SYED MUHAMMAD SAIM<span>.</span>
+          </div>
           <div class="footer-role">Full Stack Developer &amp; AI Developer</div>
         </div>
         <div class="footer-socials">
