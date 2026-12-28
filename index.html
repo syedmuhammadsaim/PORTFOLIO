@@ -6,12 +6,9 @@
   <title>SYED MUHAMMAD SAIM | Full Stack & AI Developer</title>
   <meta name="description" content="Premium portfolio of Syed Muhammad Saim – Full Stack Developer & AI Developer. Building intelligent solutions and creating digital experiences.">
   <meta name="keywords" content="Full Stack Developer, AI Developer, ASP.NET Core, React, Python, AI Agents, Portfolio">
-  <link rel="canonical" href="https://your-domain.com/">
   <meta property="og:title" content="SYED MUHAMMAD SAIM | Full Stack & AI Developer">
   <meta property="og:description" content="Premium portfolio of Syed Muhammad Saim – Full Stack Developer & AI Developer.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://your-domain.com/">
-  <meta property="og:image" content="https://your-domain.com/assets/images/og-preview.jpg">
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/vendor/fonts/inter.css">
@@ -1438,6 +1435,101 @@
     }
     .footer-bottom span { color: var(--primary); }
 
+    /* ---------- CERTIFICATIONS ---------- */
+    .cert-section { padding-top: 0; }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (max-width: 991px) { .cert-grid { grid-template-columns: 1fr; max-width: 620px; } }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--primary), transparent);
+    }
+    .cert-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16,185,129,0.45);
+      box-shadow: var(--shadow-md);
+    }
+    .cert-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .cert-issuer {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .cert-card h4 { font-size: 1.08rem; font-weight: 700; margin: 0; color: var(--text); line-height: 1.35; }
+    .cert-desc { font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+    .cert-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      word-break: break-word;
+    }
+    .cert-link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      transition: gap var(--transition), color var(--transition);
+    }
+    .cert-link:hover { gap: 11px; color: var(--primary-dark); }
+
+    /* ---------- FLOATING WHATSAPP ---------- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 88px;
+      right: 24px;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: all var(--transition);
+    }
+    .whatsapp-float:hover { background: #1da851; color: #fff; transform: translateY(-4px) scale(1.05); }
+
     /* ---------- BACK TO TOP ---------- */
     .back-to-top {
       position: fixed;
@@ -1591,6 +1683,7 @@
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
           <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
@@ -1624,8 +1717,8 @@
             Building intelligent solutions and creating digital experiences — full stack engineering meets AI innovation.
           </p>
           <div class="hero-actions">
-            <a href="#" class="btn-emerald" download>
-              <i class="bi bi-download"></i> Download CV
+            <a href="https://wa.me/923378034564?text=Hello%20Saim%2C%20I%20found%20your%20portfolio%20and%20want%20to%20talk." target="_blank" rel="noopener noreferrer" class="btn-emerald">
+              <i class="bi bi-whatsapp"></i> WhatsApp Me
             </a>
             <a href="#contact" class="btn-outline">
               <i class="bi bi-envelope"></i> Contact Me
@@ -1710,7 +1803,7 @@
             I work with technologies such as C#, ASP.NET Core, Python, JavaScript, React, and SQL databases to develop practical, scalable, and user-focused applications.
           </p>
           <p>
-            My development journey includes building projects like NGEOS, a web platform with AI integration, CODE-SCOPE, an intelligent project analyzer, and MAP-MIND, an AI-powered mapping and brainstorming platform built with React and .NET. I also take on freelance development work, turning client requirements into functional web solutions.
+            My development journey includes NGEOS, an NGO and welfare platform built with ASP.NET Core; CODE-SCOPE, a Python and FastAPI code analyzer; MAP-MIND, an AI diagram workspace built with React and .NET; AIDEN, a multi-provider AI chat assistant; and RYDER-CALLIX, a real-time voice assistant. I also take on freelance development work, turning client requirements into functional web solutions.
           </p>
           <p>
             I believe in clean code, problem-solving, continuous learning, and exploring new technologies, especially AI and intelligent automation.
@@ -1836,18 +1929,18 @@
             >
           </div>
           <div class="project-info">
-            <span class="project-kicker"><i class="bi bi-stars"></i> Web Platform · AI Integration</span>
+            <span class="project-kicker"><i class="bi bi-globe2"></i> NGO &amp; Welfare Platform · ASP.NET Core</span>
             <h3 class="project-name">NGEOS</h3>
             <p class="project-desc">
-              A comprehensive web-based platform built with ASP.NET Core and AI integration. It combines real-time data streaming, intelligent automation, and a clean dashboard experience for managing complex digital operations.
+              An NGO and welfare platform built with ASP.NET Core MVC and SQL Server. It includes charity campaigns, a Zakat calculator, digital donations with receipts, Google sign-in, phone OTP verification, and a full admin portal.
             </p>
             <div class="project-tech">
               <span class="tech-badge">ASP.NET Core</span>
               <span class="tech-badge">C#</span>
-              <span class="tech-badge">.NET</span>
+              <span class="tech-badge">.NET 10</span>
               <span class="tech-badge">SQL Server</span>
-              <span class="tech-badge">SignalR</span>
-              <span class="tech-badge">AI</span>
+              <span class="tech-badge">Entity Framework Core</span>
+              <span class="tech-badge">Bootstrap 5</span>
             </div>
             <div class="project-actions">
               <a href="https://github.com/syedmuhammadsaim/NGEOS" target="_blank" rel="noopener" class="btn-ghost">
@@ -1879,16 +1972,17 @@
             >
           </div>
           <div class="project-info">
-            <span class="project-kicker"><i class="bi bi-cpu"></i> AI Code Analyzer</span>
+            <span class="project-kicker"><i class="bi bi-cpu"></i> Code Analyzer · FastAPI &amp; Python</span>
             <h3 class="project-name">CODE-SCOPE</h3>
             <p class="project-desc">
-              An intelligent ZIP and GitHub project analyzer that inspects project structure, programming languages, and lines of code. It provides clear, AI-powered insights into code composition and complexity.
+              A ZIP and GitHub project analyzer built with Python and FastAPI. It counts files, lines of code and comments for 35+ languages, detects dependencies and hardcoded secrets, scores code quality, and exports PDF and JSON reports.
             </p>
             <div class="project-tech">
               <span class="tech-badge">Python</span>
-              <span class="tech-badge">AI</span>
-              <span class="tech-badge">GitHub API</span>
-              <span class="tech-badge">Web App</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">Chart.js</span>
+              <span class="tech-badge">Docker</span>
+              <span class="tech-badge">Railway</span>
             </div>
             <div class="project-actions">
               <a href="https://github.com/syedmuhammadsaim/CODE-SCOPE" target="_blank" rel="noopener" class="btn-ghost">
@@ -1923,15 +2017,15 @@
             <span class="project-kicker"><i class="bi bi-diagram-3"></i> AI Mind Mapping · React &amp; .NET</span>
             <h3 class="project-name">MAP-MIND</h3>
             <p class="project-desc">
-              An intelligent mind-mapping and visual planning application built with React, .NET, and SSMS database, enhanced with AI integration to help users organize ideas, map concepts, and generate structured plans faster.
+              An AI diagram workspace built with React 19 and ASP.NET Core (.NET 10). It generates six diagram types with Gemini AI, edits them on an interactive canvas, works as an installable PWA, and exports PNG, SVG, PDF and JSON.
             </p>
             <div class="project-tech">
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">.NET</span>
-              <span class="tech-badge">C#</span>
-              <span class="tech-badge">SSMS</span>
-              <span class="tech-badge">SQL Server</span>
-              <span class="tech-badge">AI Integration</span>
+              <span class="tech-badge">React 19</span>
+              <span class="tech-badge">ASP.NET Core</span>
+              <span class="tech-badge">.NET 10</span>
+              <span class="tech-badge">Gemini AI</span>
+              <span class="tech-badge">SQLite</span>
+              <span class="tech-badge">Docker</span>
             </div>
             <div class="project-actions">
               <a href="https://github.com/syedmuhammadsaim/MAP-MIND" target="_blank" rel="noopener" class="btn-ghost">
@@ -2086,6 +2180,51 @@
     </div>
   </section>
 
+  <!-- ========== CERTIFICATIONS ========== -->
+  <section id="certifications" class="section-padding cert-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-label">Verified Skills</span>
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-desc">
+          Skills verified by HackerRank and my Google Developer Program membership.
+        </p>
+      </div>
+      <div class="cert-grid stagger reveal">
+        <div class="cert-card">
+          <div class="cert-icon"><i class="bi bi-filetype-cs"></i></div>
+          <span class="cert-issuer">HackerRank</span>
+          <h4>C# (C Sharp) Skill Certificate</h4>
+          <p class="cert-desc">Verified C# programming skill through the HackerRank skill test.</p>
+          <div class="cert-meta">Credential ID: FFB631D37EFE</div>
+          <a href="https://www.hackerrank.com/certificates/ffb631d37efe" target="_blank" rel="noopener noreferrer" class="cert-link">
+            Verify Certificate <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="bi bi-database-check"></i></div>
+          <span class="cert-issuer">HackerRank</span>
+          <h4>SQL Skill Certificate</h4>
+          <p class="cert-desc">Verified SQL and relational database skill through the HackerRank skill test.</p>
+          <div class="cert-meta">Credential ID: 7014B0BA5A7E</div>
+          <a href="https://www.hackerrank.com/certificates/7014b0ba5a7e" target="_blank" rel="noopener noreferrer" class="cert-link">
+            Verify Certificate <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="bi bi-google"></i></div>
+          <span class="cert-issuer">Google</span>
+          <h4>Google Developer Program — Level 2 Member</h4>
+          <p class="cert-desc">Member of the Google Developer Program at Level 2.</p>
+          <div class="cert-meta">Profile: g.dev/syedmuhammadsaim</div>
+          <a href="https://g.dev/syedmuhammadsaim" target="_blank" rel="noopener noreferrer" class="cert-link">
+            View Profile <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== EXPERIENCE (DARK) ========== -->
   <section id="experience" class="section-padding exp-section on-dark">
     <div class="container">
@@ -2113,9 +2252,11 @@
             </div>
           </div>
           <ul class="exp-duo-list">
-            <li><i class="bi bi-check-circle-fill"></i><span><strong>NGEOS</strong> — a web platform built with ASP.NET Core and AI integration.</span></li>
-            <li><i class="bi bi-check-circle-fill"></i><span><strong>CODE-SCOPE</strong> — an intelligent ZIP and GitHub project analyzer.</span></li>
-            <li><i class="bi bi-check-circle-fill"></i><span><strong>MAP-MIND</strong> — an AI-integrated mind mapping app built with React, .NET, and SQL Server.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>NGEOS</strong> — an NGO and welfare platform built with ASP.NET Core MVC, Entity Framework Core, and SQL Server.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>CODE-SCOPE</strong> — a ZIP and GitHub project analyzer built with Python, FastAPI, and Docker.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>MAP-MIND</strong> — an AI diagram workspace built with React 19, ASP.NET Core, and SQLite, with Gemini AI.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>AIDEN</strong> — a multi-provider AI chat assistant built with React and Firebase, using Gemini, Groq, and OpenRouter.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>RYDER-CALLIX</strong> — a real-time voice assistant built with React PWA, FastAPI, WebSocket, Deepgram, and Gemini.</span></li>
             <li><i class="bi bi-check-circle-fill"></i><span>Full-stack architecture, clean UI, and real-world problem solving.</span></li>
           </ul>
         </div>
@@ -2193,10 +2334,17 @@
             </div>
           </div>
           <div class="contact-info-item">
+            <div class="ci-icon"><i class="bi bi-whatsapp"></i></div>
+            <div>
+              <small>WhatsApp</small>
+              <strong><a href="https://wa.me/923378034564" target="_blank" rel="noopener noreferrer">+92 337 8034564</a></strong>
+            </div>
+          </div>
+          <div class="contact-info-item">
             <div class="ci-icon"><i class="bi bi-linkedin"></i></div>
             <div>
               <small>LinkedIn</small>
-              <strong><a href="https://www.linkedin.com/in/syed-muhammad-saim-dev" target="_blank" rel="noopener noreferrer">syed-muhammad-saim-dev</a></strong>
+              <strong><a href="https://www.linkedin.com/in/syed-muhammad-saim-a9ab47439/" target="_blank" rel="noopener noreferrer">syed-muhammad-saim-a9ab47439</a></strong>
             </div>
           </div>
           <div class="contact-info-item">
@@ -2223,8 +2371,11 @@
           <a href="https://github.com/syedmuhammadsaim" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <i class="bi bi-github"></i>
           </a>
-          <a href="https://www.linkedin.com/in/syed-muhammad-saim-dev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <a href="https://www.linkedin.com/in/syed-muhammad-saim-a9ab47439/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
             <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="https://wa.me/923378034564" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
           </a>
           <a href="mailto:syedmuhammadsaim.contact@gmail.com" aria-label="Email" title="Email">
             <i class="bi bi-envelope-fill"></i>
@@ -2236,6 +2387,11 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="whatsapp-float" href="https://wa.me/923378034564?text=Hello%20Saim%2C%20I%20found%20your%20portfolio%20and%20want%20to%20talk." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
 
   <!-- Back to top -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
@@ -2256,20 +2412,20 @@
             <i class="bi bi-globe2"></i>
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
-          <p>NGEOS is a comprehensive web-based platform built with ASP.NET Core and AI integration, designed to deliver intelligent and scalable digital experiences.</p>
+          <p>NGEOS is an NGO and welfare platform built with ASP.NET Core MVC, Entity Framework Core, and SQL Server. It is live on MonsterASP.NET with a Let's Encrypt SSL certificate.</p>
           <h5><i class="bi bi-stars"></i> Key Features</h5>
           <ul>
-            <li>Full-featured web platform with ASP.NET Core backend</li>
-            <li>Real-time updates and communication using SignalR</li>
-            <li>AI integration for intelligent features and automation</li>
-            <li>Scalable architecture built for real-world use</li>
-            <li>Modern responsive dashboard interface</li>
-            <li>Secure data handling with SQL Server</li>
+            <li>Dynamic charity campaigns and a smart Zakat calculator</li>
+            <li>Instant digital donations with receipts</li>
+            <li>Full admin portal for managing campaigns and donations</li>
+            <li>Google OAuth 2.0 sign-in and cookie authentication</li>
+            <li>Firebase phone SMS OTP verification</li>
+            <li>Responsive Bootstrap 5 design and a standalone Windows desktop app</li>
           </ul>
           <h5><i class="bi bi-code-square"></i> Technologies</h5>
-          <p>ASP.NET Core · C# · .NET · SQL Server · SignalR · AI</p>
+          <p>ASP.NET Core MVC (.NET 10) · C# · Entity Framework Core · SQL Server · Bootstrap 5 · Google OAuth · Firebase</p>
           <h5><i class="bi bi-bullseye"></i> Project Purpose</h5>
-          <p>Built to demonstrate full stack development capabilities combined with artificial intelligence, solving real-world problems through intelligent web applications.</p>
+          <p>Built to help NGOs and welfare organizations manage campaigns, donations, and records in one secure, easy-to-use platform.</p>
         </div>
         <div class="modal-footer">
           <a href="https://github.com/syedmuhammadsaim/NGEOS" target="_blank" rel="noopener" class="btn-ghost">
@@ -2296,19 +2452,20 @@
             <i class="bi bi-file-earmark-code"></i>
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
-          <p>CODE-SCOPE is an intelligent ZIP and GitHub project analyzer that inspects project structure, programming languages, and lines of code with precision.</p>
+          <p>CODE-SCOPE is a ZIP and GitHub project analyzer built with Python and FastAPI. Upload a ZIP file up to 150 MB or paste a public GitHub repository URL.</p>
           <h5><i class="bi bi-stars"></i> Key Features</h5>
           <ul>
-            <li>Analyzes ZIP project files and GitHub repositories</li>
-            <li>Detects project structure and programming languages</li>
-            <li>Counts lines of code across the project</li>
-            <li>AI-powered insights into code composition</li>
-            <li>Clean, intuitive web interface for analysis results</li>
+            <li>Counts folders, files, lines of code, and comments for 35+ languages</li>
+            <li>Parses dependencies and detects API and database signals</li>
+            <li>Estimates AI-written vs human-written code</li>
+            <li>Scans for hardcoded secrets (AWS, GitHub, Stripe, private keys)</li>
+            <li>Quality score from A+ to D with Chart.js stack chart</li>
+            <li>One-click PDF and JSON export, with zip-slip and archive-bomb guards</li>
           </ul>
           <h5><i class="bi bi-code-square"></i> Technologies</h5>
-          <p>Python · AI · GitHub API · Web Application</p>
+          <p>Python 3.10+ · FastAPI · Uvicorn · Jinja2 · Chart.js · Docker · Railway</p>
           <h5><i class="bi bi-bullseye"></i> Project Purpose</h5>
-          <p>Designed to help developers quickly understand and evaluate codebases by automating project analysis and providing intelligent insights into structure and complexity.</p>
+          <p>Helps developers quickly understand a codebase without opening every file.</p>
         </div>
         <div class="modal-footer">
           <a href="https://github.com/syedmuhammadsaim/CODE-SCOPE" target="_blank" rel="noopener" class="btn-ghost">
@@ -2335,20 +2492,20 @@
             <i class="bi bi-diagram-3"></i>
           </div>
           <h5><i class="bi bi-info-circle"></i> Project Overview</h5>
-          <p>MAP-MIND is an intelligent mind-mapping and visual planning application built with React, .NET, and SSMS (SQL Server Management Studio) database, enhanced with AI integration to organize ideas and generate structured maps efficiently.</p>
+          <p>MAP-MIND is a visual planning and diagram generation workspace built with React 19 and ASP.NET Core Web API (.NET 10), with Gemini AI for diagram generation.</p>
           <h5><i class="bi bi-stars"></i> Key Features</h5>
           <ul>
-            <li>Interactive mind-map creation and visual node organization</li>
-            <li>AI integration for idea suggestions and automatic structure generation</li>
-            <li>React-based modern, responsive frontend interface</li>
-            <li>.NET backend API for fast and secure data operations</li>
-            <li>SQL Server (SSMS) database for storing maps, nodes, and user data</li>
-            <li>Clean workspace for planning projects, studying, and brainstorming</li>
+            <li>Six diagram types: flowcharts, mind maps, process diagrams, decision trees, study plans, and project workflows</li>
+            <li>Interactive React Flow canvas with drag-and-drop editing, undo, and redo</li>
+            <li>Server-side Gemini AI generation with review-first improve and explain suggestions</li>
+            <li>Export to PNG, SVG, PDF, and JSON, plus JSON project import</li>
+            <li>Guest workspace with zero-login flow and installable PWA</li>
+            <li>SQLite database on Railway and SQL Server locally, running in Docker</li>
           </ul>
           <h5><i class="bi bi-code-square"></i> Technologies</h5>
-          <p>React · .NET · C# · SQL Server · SSMS · AI Integration</p>
+          <p>React 19 · Vite · ASP.NET Core Web API (.NET 10) · C# · Entity Framework Core · SQLite · SQL Server · Gemini AI · Docker · PWA</p>
           <h5><i class="bi bi-bullseye"></i> Project Purpose</h5>
-          <p>Built to combine modern full-stack web engineering (React + .NET) with practical AI capabilities, helping users turn scattered thoughts into clear, structured visual maps.</p>
+          <p>Helps users turn ideas into clear, structured diagrams and plans with AI help.</p>
         </div>
         <div class="modal-footer">
           <a href="https://github.com/syedmuhammadsaim/MAP-MIND" target="_blank" rel="noopener" class="btn-ghost">
