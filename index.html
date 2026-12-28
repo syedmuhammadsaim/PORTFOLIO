@@ -44,7 +44,15 @@
 
     /* ---------- RESET ---------- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    * { scrollbar-width: none; }
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg);
@@ -255,11 +263,10 @@
     .hero {
       position: relative;
       padding: 24px 0 96px;
-    }
-    .hero .row { align-items: flex-start !important; }
       overflow: hidden;
       background: var(--bg);
     }
+    .hero .row { align-items: flex-start !important; }
     .hero-bg {
       position: absolute;
       inset: 0;
