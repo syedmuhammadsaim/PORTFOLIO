@@ -472,16 +472,6 @@
       stroke-linecap: round;
       stroke-dasharray: 5 6;
     }
-    .id-rope-anchor {
-      fill: var(--primary);
-      stroke: #fff;
-      stroke-width: 3;
-    }
-    .id-rope-clip {
-      fill: var(--primary-dark);
-      stroke: #fff;
-      stroke-width: 2.5;
-    }
     .id-card-top {
       background: linear-gradient(135deg, var(--dark) 0%, #18261F 55%, #1e332a 100%);
       padding: 26px 22px 18px;
@@ -1962,8 +1952,6 @@
             <svg class="id-rope" id="idRope" aria-hidden="true" focusable="false">
               <path class="id-rope-strap" id="idRopeStrap" d=""></path>
               <path class="id-rope-stitch" id="idRopeStitch" d=""></path>
-              <circle class="id-rope-anchor" id="idRopeAnchor" r="6" cx="0" cy="0"></circle>
-              <circle class="id-rope-clip" id="idRopeClip" r="4.5" cx="0" cy="0"></circle>
             </svg>
             <div class="id-card" title="Drag me and let go — the card snaps back">
               <div class="id-card-top">
@@ -3008,8 +2996,6 @@
         let curX = 0, curY = 0;
         let snapTimer = null;
         let releasedAt = 0;
-        let woundAngle = 0;
-        let prevDragAngle = null;
 
         /* Rope that ties the card to its home spot while it is moved */
         const heroVisual = idCard.closest('.hero-visual');
@@ -3017,8 +3003,6 @@
         const rope = document.getElementById('idRope');
         const ropeStrap = document.getElementById('idRopeStrap');
         const ropeStitch = document.getElementById('idRopeStitch');
-        const ropeAnchor = document.getElementById('idRopeAnchor');
-        const ropeClip = document.getElementById('idRopeClip');
         let ropeRaf = null;
         let ropeHideTimer = null;
 
@@ -3035,48 +3019,17 @@
           const dx = bx - ax, dy = by - ay;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (allowShow && dist > 6) {
-            // When the card goes around in circles, the rope winds into a coil around the anchor.
-            const W = woundAngle;
-            const absW = Math.abs(W);
-            const coilRadius = 12;
-            const thetaEnd = Math.atan2(dy, dx);
-            const thetaStart = thetaEnd - W;
-            // Loops stack sideways (not outward) so coiling never eats the free rope length.
-            const perpX = -Math.sin(thetaEnd);
-            const perpY = Math.cos(thetaEnd);
-            const sideSign = W >= 0 ? 1 : -1;
-            const samples = Math.max(1, Math.ceil(absW / 0.3));
-            let d = 'M ' + ax.toFixed(1) + ' ' + ay.toFixed(1);
-            let coilEndX = ax, coilEndY = ay;
-            for (let i = 1; i <= samples; i++) {
-              const p = i / samples;
-              const twisted = absW * p;
-              const angle = thetaStart + W * p;
-              const rr = coilRadius * Math.min(1, twisted / 0.85);
-              const turn = Math.min(3, twisted / (2 * Math.PI));
-              const sideOffset = turn * 2.4 * sideSign;
-              const x = ax + Math.cos(angle) * rr + perpX * sideOffset;
-              const y = ay + Math.sin(angle) * rr + perpY * sideOffset;
-              d += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
-              coilEndX = x;
-              coilEndY = y;
-            }
-            // Free rope part: from the coil end to the lanyard on the card
-            const fx = bx - coilEndX, fy = by - coilEndY;
-            const fdist = Math.sqrt(fx * fx + fy * fy);
-            const bow = Math.min(18, fdist * 0.14);
-            const nx = fdist ? -fy / fdist : 0;
-            const ny = fdist ? fx / fdist : 0;
-            const cx = (coilEndX + bx) / 2 + nx * bow;
-            const cy = (coilEndY + by) / 2 + ny * bow;
-            d += ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
+            // One clean strap from the home point to the lanyard; it never coils.
+            const bow = Math.min(18, dist * 0.14);
+            const nx = dist ? -dy / dist : 0;
+            const ny = dist ? dx / dist : 0;
+            const cx = (ax + bx) / 2 + nx * bow;
+            const cy = (ay + by) / 2 + ny * bow;
+            const d = 'M ' + ax.toFixed(1) + ' ' + ay.toFixed(1) +
+              ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
               ' ' + bx.toFixed(1) + ' ' + by.toFixed(1);
             ropeStrap.setAttribute('d', d);
             ropeStitch.setAttribute('d', d);
-            ropeAnchor.setAttribute('cx', ax.toFixed(1));
-            ropeAnchor.setAttribute('cy', ay.toFixed(1));
-            ropeClip.setAttribute('cx', bx.toFixed(1));
-            ropeClip.setAttribute('cy', by.toFixed(1));
             rope.classList.add('show');
           } else {
             rope.classList.remove('show');
@@ -3147,8 +3100,6 @@
           curX = 0;
           curY = 0;
           releasedAt = 0;
-          woundAngle = 0;
-          prevDragAngle = null;
           window.clearTimeout(snapTimer);
           window.clearTimeout(ropeHideTimer);
           idCard.classList.remove('snapping');
@@ -3171,24 +3122,6 @@
           }
           curX = dx;
           curY = dy;
-          // Track the direction of the card around the anchor so circles wind the rope.
-          if (distance > 14) {
-            const dragAngle = Math.atan2(dy, dx);
-            if (prevDragAngle !== null) {
-              let delta = dragAngle - prevDragAngle;
-              while (delta > Math.PI) delta -= Math.PI * 2;
-              while (delta < -Math.PI) delta += Math.PI * 2;
-              if (Math.abs(delta) < 1.2) {
-                woundAngle += delta;
-                const maxWound = Math.PI * 12;
-                if (woundAngle > maxWound) woundAngle = maxWound;
-                if (woundAngle < -maxWound) woundAngle = -maxWound;
-              }
-            }
-            prevDragAngle = dragAngle;
-          } else {
-            prevDragAngle = null;
-          }
           renderCard();
         });
 
