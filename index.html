@@ -421,10 +421,29 @@
       box-shadow: var(--shadow-lg);
       overflow: hidden;
       transition: transform var(--transition), box-shadow var(--transition);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform;
+    }
+    .id-card img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
     }
     .id-card:hover {
       transform: translateY(-6px) rotate(-0.6deg);
       box-shadow: 0 34px 80px rgba(23, 33, 28, 0.16);
+    }
+    .id-card.dragging {
+      cursor: grabbing;
+      transition: none;
+      box-shadow: 0 42px 96px rgba(23, 33, 28, 0.24);
+    }
+    .id-card.snapping {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
     }
     .id-card-top {
       background: linear-gradient(135deg, var(--dark) 0%, #18261F 55%, #1e332a 100%);
@@ -1896,7 +1915,7 @@
         <!-- REAL ID-CARD STYLE PROFILE -->
         <div class="col-lg-5">
           <div class="hero-visual">
-            <div class="id-card">
+            <div class="id-card" title="Drag me and let go — the card snaps back">
               <div class="id-card-top">
                 <div class="id-lanyard" aria-hidden="true"></div>
                 <div class="id-card-brand">Developer ID Card</div>
@@ -2929,6 +2948,82 @@
           this.classList.remove('is-invalid');
         });
       });
+
+      /* ---------- DRAGGABLE ID CARD (SNAPS BACK) ---------- */
+      const idCard = document.querySelector('.id-card');
+      if (idCard) {
+        let dragging = false;
+        let activePointer = null;
+        let startX = 0, startY = 0;
+        let curX = 0, curY = 0;
+        let snapTimer = null;
+
+        function renderCard() {
+          const rotation = Math.max(-16, Math.min(16, curX * 0.06));
+          idCard.style.transform =
+            'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) ' +
+            'rotate(' + rotation.toFixed(2) + 'deg) scale(1.02)';
+        }
+
+        function finishDrag(e) {
+          if (!dragging) return;
+          if (e && activePointer !== null && e.pointerId !== undefined && e.pointerId !== activePointer) return;
+          dragging = false;
+          if (activePointer !== null) {
+            try { idCard.releasePointerCapture(activePointer); } catch (err) {}
+          }
+          activePointer = null;
+          idCard.classList.remove('dragging');
+          idCard.classList.remove('snapping');
+          // Restart the spring transition, then clear the inline transform so the card goes home.
+          void idCard.offsetWidth;
+          idCard.classList.add('snapping');
+          idCard.style.transform = '';
+          window.clearTimeout(snapTimer);
+          snapTimer = window.setTimeout(function() {
+            idCard.classList.remove('snapping');
+          }, 900);
+        }
+
+        idCard.addEventListener('pointerdown', function(e) {
+          if (dragging) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          dragging = true;
+          activePointer = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          curX = 0;
+          curY = 0;
+          window.clearTimeout(snapTimer);
+          idCard.classList.remove('snapping');
+          idCard.classList.add('dragging');
+          try { idCard.setPointerCapture(e.pointerId); } catch (err) {}
+          e.preventDefault();
+        });
+
+        idCard.addEventListener('pointermove', function(e) {
+          if (!dragging || e.pointerId !== activePointer) return;
+          let dx = e.clientX - startX;
+          let dy = e.clientY - startY;
+          const limit = Math.max(70, Math.min(window.innerWidth, window.innerHeight) * 0.28);
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance > limit) {
+            const ratio = limit / distance;
+            dx *= ratio;
+            dy *= ratio;
+          }
+          curX = dx;
+          curY = dy;
+          renderCard();
+        });
+
+        idCard.addEventListener('pointerup', finishDrag);
+        idCard.addEventListener('pointercancel', finishDrag);
+        idCard.addEventListener('lostpointercapture', finishDrag);
+        idCard.querySelectorAll('img').forEach(function(img) {
+          img.addEventListener('dragstart', function(e) { e.preventDefault(); });
+        });
+      }
 
       /* ---------- FOOTER YEAR ---------- */
       document.getElementById('year').textContent = new Date().getFullYear();
