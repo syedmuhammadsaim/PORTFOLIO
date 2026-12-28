@@ -1672,6 +1672,16 @@
     .stagger.active > *:nth-child(2) { transition-delay: 0.14s; }
     .stagger.active > *:nth-child(3) { transition-delay: 0.23s; }
     .stagger.active > *:nth-child(4) { transition-delay: 0.32s; }
+    /* Keep hover movement active after the reveal finishes */
+    .stagger.active > *:hover {
+      transition-delay: 0s !important;
+      transition-duration: 0.3s !important;
+    }
+    .stagger.active > .highlight-item:hover { transform: translateX(6px); }
+    .stagger.active > .skill-card:hover { transform: translateY(-8px); }
+    .stagger.active > .edu-card:hover { transform: translateY(-6px); }
+    .stagger.active > .cert-card:hover { transform: translateY(-6px); }
+    .stagger.active > .exp-duo-card:hover { transform: translateY(-6px); }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
