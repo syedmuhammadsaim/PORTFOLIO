@@ -414,6 +414,7 @@
     }
     .id-card {
       position: relative;
+      z-index: 2;
       width: min(370px, 88vw);
       background: var(--card);
       border: 1px solid var(--border);
@@ -444,6 +445,42 @@
     }
     .id-card.snapping {
       transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+    }
+    .id-rope {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      filter: drop-shadow(0 6px 10px rgba(16, 185, 129, 0.22));
+    }
+    .id-rope.show { opacity: 1; }
+    .id-rope-strap {
+      fill: none;
+      stroke: #18231E;
+      stroke-width: 7;
+      stroke-linecap: round;
+    }
+    .id-rope-stitch {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-dasharray: 5 6;
+    }
+    .id-rope-anchor {
+      fill: var(--primary);
+      stroke: #fff;
+      stroke-width: 3;
+    }
+    .id-rope-clip {
+      fill: var(--primary-dark);
+      stroke: #fff;
+      stroke-width: 2.5;
     }
     .id-card-top {
       background: linear-gradient(135deg, var(--dark) 0%, #18261F 55%, #1e332a 100%);
@@ -1915,6 +1952,12 @@
         <!-- REAL ID-CARD STYLE PROFILE -->
         <div class="col-lg-5">
           <div class="hero-visual">
+            <svg class="id-rope" id="idRope" aria-hidden="true" focusable="false">
+              <path class="id-rope-strap" id="idRopeStrap" d=""></path>
+              <path class="id-rope-stitch" id="idRopeStitch" d=""></path>
+              <circle class="id-rope-anchor" id="idRopeAnchor" r="6" cx="0" cy="0"></circle>
+              <circle class="id-rope-clip" id="idRopeClip" r="4.5" cx="0" cy="0"></circle>
+            </svg>
             <div class="id-card" title="Drag me and let go — the card snaps back">
               <div class="id-card-top">
                 <div class="id-lanyard" aria-hidden="true"></div>
@@ -2949,7 +2992,7 @@
         });
       });
 
-      /* ---------- DRAGGABLE ID CARD (SNAPS BACK) ---------- */
+      /* ---------- DRAGGABLE ID CARD WITH ROPE (SNAPS BACK) ---------- */
       const idCard = document.querySelector('.id-card');
       if (idCard) {
         let dragging = false;
@@ -2957,18 +3000,81 @@
         let startX = 0, startY = 0;
         let curX = 0, curY = 0;
         let snapTimer = null;
+        let releasedAt = 0;
+
+        /* Rope that ties the card to its home spot while it is moved */
+        const heroVisual = idCard.closest('.hero-visual');
+        const lanyard = idCard.querySelector('.id-lanyard');
+        const rope = document.getElementById('idRope');
+        const ropeStrap = document.getElementById('idRopeStrap');
+        const ropeStitch = document.getElementById('idRopeStitch');
+        const ropeAnchor = document.getElementById('idRopeAnchor');
+        const ropeClip = document.getElementById('idRopeClip');
+        let ropeRaf = null;
+        let ropeHideTimer = null;
+
+        function drawRope(allowShow) {
+          if (!rope || !heroVisual || !lanyard) return 0;
+          const vr = heroVisual.getBoundingClientRect();
+          const lr = lanyard.getBoundingClientRect();
+          // Home anchor = top centre of the card at its resting place
+          const ax = idCard.offsetLeft + idCard.offsetWidth / 2;
+          const ay = idCard.offsetTop + 31;
+          // Moving end = centre of the lanyard pill on the card
+          const bx = lr.left + lr.width / 2 - vr.left;
+          const by = lr.top + lr.height / 2 - vr.top;
+          const dx = bx - ax, dy = by - ay;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (allowShow && dist > 6) {
+            const bow = Math.min(18, dist * 0.14);
+            const nx = dist ? -dy / dist : 0;
+            const ny = dist ? dx / dist : 0;
+            const cx = (ax + bx) / 2 + nx * bow;
+            const cy = (ay + by) / 2 + ny * bow;
+            const d = 'M ' + ax.toFixed(1) + ' ' + ay.toFixed(1) +
+              ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
+              ' ' + bx.toFixed(1) + ' ' + by.toFixed(1);
+            ropeStrap.setAttribute('d', d);
+            ropeStitch.setAttribute('d', d);
+            ropeAnchor.setAttribute('cx', ax.toFixed(1));
+            ropeAnchor.setAttribute('cy', ay.toFixed(1));
+            ropeClip.setAttribute('cx', bx.toFixed(1));
+            ropeClip.setAttribute('cy', by.toFixed(1));
+            rope.classList.add('show');
+          } else {
+            rope.classList.remove('show');
+          }
+          return dist;
+        }
+
+        function runRopeLoop() {
+          if (ropeRaf) return;
+          function step() {
+            const dist = drawRope(true);
+            const stillFlying = !dragging && releasedAt && (performance.now() - releasedAt < 900) && dist > 4;
+            if (dragging || stillFlying) {
+              ropeRaf = requestAnimationFrame(step);
+            } else {
+              ropeRaf = null;
+              drawRope(false);
+            }
+          }
+          ropeRaf = requestAnimationFrame(step);
+        }
 
         function renderCard() {
           const rotation = Math.max(-16, Math.min(16, curX * 0.06));
           idCard.style.transform =
             'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) ' +
             'rotate(' + rotation.toFixed(2) + 'deg) scale(1.02)';
+          drawRope(true);
         }
 
         function finishDrag(e) {
           if (!dragging) return;
           if (e && activePointer !== null && e.pointerId !== undefined && e.pointerId !== activePointer) return;
           dragging = false;
+          releasedAt = performance.now();
           if (activePointer !== null) {
             try { idCard.releasePointerCapture(activePointer); } catch (err) {}
           }
@@ -2979,10 +3085,19 @@
           void idCard.offsetWidth;
           idCard.classList.add('snapping');
           idCard.style.transform = '';
+          runRopeLoop();
           window.clearTimeout(snapTimer);
           snapTimer = window.setTimeout(function() {
             idCard.classList.remove('snapping');
           }, 900);
+          // Safety fallback: hide the rope after the card has settled
+          window.clearTimeout(ropeHideTimer);
+          ropeHideTimer = window.setTimeout(function() {
+            if (!dragging && rope) {
+              rope.classList.remove('show');
+              if (ropeRaf) { cancelAnimationFrame(ropeRaf); ropeRaf = null; }
+            }
+          }, 950);
         }
 
         idCard.addEventListener('pointerdown', function(e) {
@@ -2994,10 +3109,13 @@
           startY = e.clientY;
           curX = 0;
           curY = 0;
+          releasedAt = 0;
           window.clearTimeout(snapTimer);
+          window.clearTimeout(ropeHideTimer);
           idCard.classList.remove('snapping');
           idCard.classList.add('dragging');
           try { idCard.setPointerCapture(e.pointerId); } catch (err) {}
+          runRopeLoop();
           e.preventDefault();
         });
 
