@@ -1818,10 +1818,14 @@
       pointer-events: none;
     }
     .intro-logo {
-      width: 148px;
-      height: 66px;
+      width: 138px;
+      height: 138px;
       position: relative;
       z-index: 2;
+      border-radius: 26px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 6px rgba(16,185,129,0.12);
       animation:
         introLogo 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
         introRing 1.6s ease-out 0.15s both;
@@ -1942,7 +1946,7 @@
 
   <!-- ========== INTRO ANIMATION ========== -->
   <div class="intro" id="intro" aria-hidden="true">
-    <img src="assets/images/logo-wide-light.png" alt="" class="intro-logo">
+    <img src="assets/images/intro-portrait.jpg" alt="Syed Muhammad Saim" class="intro-logo">
     <div class="intro-name">Syed Muhammad Saim</div>
     <span class="intro-line"></span>
   </div>
