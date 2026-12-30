@@ -22,7 +22,6 @@ export default function Navbar() {
           <li className="nav-item"><a className="nav-link" href="#certifications">Certifications</a></li>
           <li className="nav-item"><a className="nav-link" href="#experience">Experience</a></li>
           <li className="nav-item"><a className="nav-link" href="#contact">Contact</a></li>
-          <li className="nav-item" id="navDownloadPortfolio"><a className="nav-link" href="portfolio.zip" download="Saim-Portfolio.zip"><i className="bi bi-download me-1"></i>Download Portfolio</a></li>
         </ul>
       </div>
     </div>

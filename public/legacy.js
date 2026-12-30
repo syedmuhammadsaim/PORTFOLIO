@@ -344,4 +344,27 @@
       /* ---------- FOOTER YEAR ---------- */
       document.getElementById('year').textContent = new Date().getFullYear();
 
+      /* ---------- PWA INSTALL APP (real desktop app) ---------- */
+      (function() {
+        var deferredPrompt = null;
+        var btn = document.getElementById('installAppBtn');
+        if (!btn) return;
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          btn.style.display = 'inline-flex';
+        });
+        btn.addEventListener('click', async function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btn.style.display = 'none';
+        });
+        window.addEventListener('appinstalled', function () {
+          deferredPrompt = null;
+          btn.style.display = 'none';
+        });
+      })();
+
     })();

@@ -1,0 +1,14 @@
+# Syed Muhammad Saim — Portfolio
+
+Syed Muhammad Saim is a Full Stack & AI Developer. This site showcases his skills, projects, education, certifications, and experience.
+
+## Links
+- Home: ./
+- CV: ./assets/cv.pdf
+- Contact: #contact
+
+## Projects
+- Aiden, Code Scope, Map Mind, NGEOS, Ryder Callix
+
+## Notes
+This portfolio is a static, installable web app (PWA). It works offline and can be installed as a desktop application.
