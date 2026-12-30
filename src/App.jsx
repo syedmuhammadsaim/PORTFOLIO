@@ -11,6 +11,7 @@ import Experience from './components/Experience.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Modals from './components/Modals.jsx';
+import Chatbot from './components/Chatbot.jsx';
 
 export default function App() {
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function App() {
       <Contact />
       <Footer />
       <Modals />
+      <Chatbot />
     </>
   );
 }
