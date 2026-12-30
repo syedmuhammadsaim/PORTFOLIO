@@ -15,5 +15,8 @@ html = html.replace(
   `<script src="./assets/${jsFile}" defer></script>`
 );
 
+// Strip crossorigin from stylesheet/manifest links so they load from file://.
+html = html.replace(/ crossorigin/g, '');
+
 writeFileSync(htmlPath, html);
 console.log('postbuild: converted module script to classic script');
