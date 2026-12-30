@@ -104,6 +104,8 @@
               const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
               if (bsCollapse) bsCollapse.hide();
             }
+            // Don't auto-scroll if the target is already at the top.
+            if (Math.abs(target.getBoundingClientRect().top) < 8) return;
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
