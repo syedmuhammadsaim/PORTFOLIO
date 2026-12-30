@@ -5,6 +5,9 @@ import time
 from collections import defaultdict, deque
 from typing import Any
 
+from dotenv import load_dotenv
+load_dotenv()
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -75,8 +78,11 @@ async def chat(req: ChatRequest, request: Request):
             reply = await chat_completion(SYSTEM_PROMPT, history + [{"role": "user", "content": user_text}])
             if not reply:
                 reply = fallback_answer(user_text)
-        except Exception as e:
-            reply = fallback_answer(user_text)
+        except RuntimeError:
+            reply = "The assistant is temporarily unavailable. Please try again in a moment or contact Saim directly."
+            provider = "fallback"
+        except Exception:
+            reply = "The assistant is temporarily unavailable. Please try again in a moment or contact Saim directly."
             provider = "fallback"
     else:
         reply = fallback_answer(user_text)

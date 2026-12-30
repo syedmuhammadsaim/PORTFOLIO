@@ -1,45 +1,69 @@
-"""LLM provider integration (Gemini, Groq, OpenRouter)."""
+"""Google Gemini integration for the portfolio assistant."""
 
+import asyncio
 import os
-import httpx
+from typing import Any
 
-GEMINI_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GROQ_KEY = os.getenv("GROQ_API_KEY", "").strip()
-OPENROUTER_KEY = os.getenv("OPENROUTER_API_KEY", "").strip()
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from google.genai.errors import ClientError, ServerError
 
-# Prefer the first available provider.
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip()
+
+_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+
+
 def active_provider() -> str:
-    if GEMINI_KEY:
-        return "gemini"
-    if GROQ_KEY:
-        return "groq"
-    if OPENROUTER_KEY:
-        return "openrouter"
-    return "none"
+    return "gemini" if _client is not None else "none"
+
+
+def _to_contents(messages: list[dict]) -> list[types.Content]:
+    out = []
+    for m in messages:
+        role = "user" if m["role"] == "user" else "model"
+        out.append(types.Content(role=role, parts=[types.Part(text=m["content"])]))
+    return out
 
 
 async def chat_completion(system_prompt: str, messages: list[dict]) -> str:
-    provider = active_provider()
-    if provider == "none":
-        return None  # signal fallback
+    if _client is None:
+        raise RuntimeError("Gemini API key is not configured.")
 
-    full_messages = [{"role": "system", "content": system_prompt}] + messages
+    contents = _to_contents(messages)
+    config = types.GenerateContentConfig(
+        system_instruction=system_prompt,
+        temperature=0.4,
+        max_output_tokens=400,
+    )
 
-    if provider == "gemini":
-        url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-        headers = {"Authorization": f"Bearer {GEMINI_KEY}", "Content-Type": "application/json"}
-        payload = {"model": os.getenv("GEMINI_MODEL", "gemini-2.0-flash"), "messages": full_messages, "temperature": 0.4, "max_tokens": 400}
-    elif provider == "groq":
-        url = "https://api.groq.com/openai/v1/chat/completions"
-        headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
-        payload = {"model": os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), "messages": full_messages, "temperature": 0.4, "max_tokens": 400}
-    else:
-        url = "https://openrouter.ai/api/v1/chat/completions"
-        headers = {"Authorization": f"Bearer {OPENROUTER_KEY}", "Content-Type": "application/json"}
-        payload = {"model": os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free"), "messages": full_messages, "temperature": 0.4, "max_tokens": 400}
+    try:
+        response = await asyncio.wait_for(
+            _client.aio.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=contents,
+                config=config,
+            ),
+            timeout=25.0,
+        )
+    except asyncio.TimeoutError:
+        raise RuntimeError("Gemini request timed out.")
+    except ClientError as e:
+        status = getattr(e, "code", None)
+        if status == 401 or status == 403:
+            raise RuntimeError("Invalid Gemini API key.")
+        if status == 429:
+            raise RuntimeError("Gemini rate limit reached. Please try again later.")
+        raise RuntimeError(f"Gemini client error: {status}")
+    except ServerError as e:
+        raise RuntimeError("Gemini service is temporarily unavailable.")
+    except Exception:
+        raise RuntimeError("Gemini request failed.")
 
-    async with httpx.AsyncClient(timeout=30.0) as client:
-        r = await client.post(url, json=payload, headers=headers)
-        r.raise_for_status()
-        data = r.json()
-        return data["choices"][0]["message"]["content"].strip()
+    text = getattr(response, "text", None)
+    if not text:
+        raise RuntimeError("Empty response from Gemini.")
+    return text.strip()
