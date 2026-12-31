@@ -12,19 +12,19 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Modals from './components/Modals.jsx';
 import Chatbot from './components/Chatbot.jsx';
+import useReveal from './hooks/useReveal.js';
 
 export default function App() {
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = './legacy.js';
-    script.async = false;
-    document.body.appendChild(script);
+  useReveal();
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const register = () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    };
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register);
+    return () => window.removeEventListener('load', register);
   }, []);
 
   return (

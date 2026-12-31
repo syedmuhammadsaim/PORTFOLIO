@@ -12,7 +12,7 @@ export default function Modals() {
         </div>
         <div className="modal-body">
           <div className="modal-shot">
-            <img src="assets/images/ngeos.png" alt="NGEOS NGO platform home page preview" loading="lazy" onerror="this.parentElement.remove()" />
+            <img src="assets/images/ngeos.png" alt="NGEOS NGO platform home page preview" loading="lazy" onError={(e) => { const shot = e.currentTarget.closest('.modal-shot'); if (shot) shot.style.display = 'none'; }} />
           </div>
           <h5><i className="bi bi-info-circle"></i> Project Overview</h5>
           <p>NGEOS is an NGO and welfare platform built with ASP.NET Core MVC (.NET 10), Entity Framework Core, and SQL Server. It runs live on MonsterASP.NET with a Let's Encrypt SSL certificate.</p>
@@ -52,7 +52,7 @@ export default function Modals() {
         </div>
         <div className="modal-body">
           <div className="modal-shot">
-            <img src="assets/images/code-scope.png" alt="CODE-SCOPE project analyzer home page preview" loading="lazy" onerror="this.parentElement.remove()" />
+            <img src="assets/images/code-scope.png" alt="CODE-SCOPE project analyzer home page preview" loading="lazy" onError={(e) => { const shot = e.currentTarget.closest('.modal-shot'); if (shot) shot.style.display = 'none'; }} />
           </div>
           <h5><i className="bi bi-info-circle"></i> Project Overview</h5>
           <p>CODE-SCOPE is a ZIP and GitHub project analyzer built with Python and FastAPI. Upload a ZIP file up to 150 MB or paste a public GitHub repository URL.</p>
@@ -92,7 +92,7 @@ export default function Modals() {
         </div>
         <div className="modal-body">
           <div className="modal-shot">
-            <img src="assets/images/map-mind.png" alt="MAP-MIND diagram workspace home page preview" loading="lazy" onerror="this.parentElement.remove()" />
+            <img src="assets/images/map-mind.png" alt="MAP-MIND diagram workspace home page preview" loading="lazy" onError={(e) => { const shot = e.currentTarget.closest('.modal-shot'); if (shot) shot.style.display = 'none'; }} />
           </div>
           <h5><i className="bi bi-info-circle"></i> Project Overview</h5>
           <p>MAP-MIND is a visual planning and diagram generation workspace built with React 19 and ASP.NET Core Web API (.NET 10), with Gemini AI for diagram generation.</p>
@@ -132,7 +132,7 @@ export default function Modals() {
         </div>
         <div className="modal-body">
           <div className="modal-shot">
-            <img src="assets/images/aiden.png" alt="AIDEN AI chat assistant home screen preview" loading="lazy" onerror="this.parentElement.remove()" />
+            <img src="assets/images/aiden.png" alt="AIDEN AI chat assistant home screen preview" loading="lazy" onError={(e) => { const shot = e.currentTarget.closest('.modal-shot'); if (shot) shot.style.display = 'none'; }} />
           </div>
           <h5><i className="bi bi-info-circle"></i> Project Overview</h5>
           <p>AIDEN is a multi-provider AI chat assistant built with React 19 and hosted on Firebase. It gives fast, reliable answers with streaming replies and optional Google sign-in for cloud-synced chat history.</p>
@@ -172,7 +172,7 @@ export default function Modals() {
         </div>
         <div className="modal-body">
           <div className="modal-shot">
-            <img src="assets/images/ryder-callix.png" alt="RYDER-CALLIX voice assistant start screen preview" loading="lazy" onerror="this.parentElement.remove()" />
+            <img src="assets/images/ryder-callix.png" alt="RYDER-CALLIX voice assistant start screen preview" loading="lazy" onError={(e) => { const shot = e.currentTarget.closest('.modal-shot'); if (shot) shot.style.display = 'none'; }} />
           </div>
           <h5><i className="bi bi-info-circle"></i> Project Overview</h5>
           <p>RYDER-CALLIX is a real-time voice assistant built with a React PWA frontend and a FastAPI Python backend. Users speak into the microphone and get natural voice answers with live captions.</p>

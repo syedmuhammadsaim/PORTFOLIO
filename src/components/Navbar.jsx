@@ -1,31 +1,47 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
+import { handleAnchorClick } from '../utils/scroll.js';
+
+const LINKS = [
+  ['#home', 'Home'],
+  ['#about', 'About'],
+  ['#skills', 'Skills'],
+  ['#projects', 'Projects'],
+  ['#education', 'Education'],
+  ['#certifications', 'Certifications'],
+  ['#experience', 'Experience'],
+  ['#contact', 'Contact'],
+];
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <>
-  <nav className="navbar navbar-expand-lg sticky-top" id="mainNavbar">
-    <div className="container">
-      <a className="navbar-brand" href="#home">
-        <img src="assets/images/logo-wide.png" alt="SMS logo" className="brand-logo" />
-        SYED MUHAMMAD SAIM<span>.</span>
-      </a>
-      <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-        <i className="bi bi-list" style={{fontSize: '1.8rem', color: 'var(--text)'}}></i>
-      </button>
-      <div className="collapse navbar-collapse" id="navMenu">
-        <ul className="navbar-nav ms-auto align-items-center gap-1">
-          <li className="nav-item"><a className="nav-link" href="#home">Home</a></li>
-          <li className="nav-item"><a className="nav-link" href="#about">About</a></li>
-          <li className="nav-item"><a className="nav-link" href="#skills">Skills</a></li>
-          <li className="nav-item"><a className="nav-link" href="#projects">Projects</a></li>
-          <li className="nav-item"><a className="nav-link" href="#education">Education</a></li>
-          <li className="nav-item"><a className="nav-link" href="#certifications">Certifications</a></li>
-          <li className="nav-item"><a className="nav-link" href="#experience">Experience</a></li>
-          <li className="nav-item"><a className="nav-link" href="#contact">Contact</a></li>
-        </ul>
+    <nav className={`navbar navbar-expand-lg sticky-top${scrolled ? ' scrolled' : ''}`} id="mainNavbar">
+      <div className="container">
+        <a className="navbar-brand" href="#home" onClick={handleAnchorClick}>
+          <img src="assets/images/logo-wide.png" alt="SMS logo" className="brand-logo" />
+          SYED MUHAMMAD SAIM<span>.</span>
+        </a>
+        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i className="bi bi-list" style={{ fontSize: '1.8rem', color: 'var(--text)' }}></i>
+        </button>
+        <div className="collapse navbar-collapse" id="navMenu">
+          <ul className="navbar-nav ms-auto align-items-center gap-1">
+            {LINKS.map(([href, label]) => (
+              <li className="nav-item" key={href}>
+                <a className="nav-link" href={href} onClick={handleAnchorClick}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
-    </>
+    </nav>
   );
 }
