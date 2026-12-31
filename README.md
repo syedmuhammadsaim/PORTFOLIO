@@ -1,3 +1,5 @@
+<div align="center">
+
 # Syed Muhammad Saim — Portfolio
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
@@ -9,23 +11,7 @@ Personal portfolio website for **Syed Muhammad Saim**, a Full Stack & AI Develop
 
 **Live website:** [https://dist-lemon-eight-4lirnuihou.vercel.app](https://dist-lemon-eight-4lirnuihou.vercel.app)
 
-## Preview
-
-### Home
-
-![Portfolio home section](assets/screenshots/hero.png)
-
-### Projects
-
-![Portfolio projects section](assets/screenshots/projects.png)
-
-### Skills and About
-
-![Portfolio skills section](assets/screenshots/about-skills.png)
-
-### Contact
-
-![Portfolio contact section](assets/screenshots/contact.png)
+![Portfolio screenshot](assets/screenshots/portfolio.png)
 
 ## About
 
@@ -78,3 +64,5 @@ npm run build
 - GitHub: https://github.com/syedmuhammadsaim
 - LinkedIn: https://www.linkedin.com/in/syed-muhammad-saim-dev/
 - Google Developer Profile: https://g.dev/syedmuhammadsaim
+
+</div>
