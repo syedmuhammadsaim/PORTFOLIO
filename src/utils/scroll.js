@@ -6,16 +6,26 @@ export function handleAnchorClick(e) {
   e.preventDefault();
 
   const navMenu = document.getElementById('navMenu');
-  if (navMenu && navMenu.classList.contains('show') && window.bootstrap) {
+  const menuOpen = !!(navMenu && navMenu.classList.contains('show'));
+
+  const doScroll = () => {
+    if (href === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const navbar = document.getElementById('mainNavbar');
+    const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+    if (Math.abs(target.getBoundingClientRect().top - navHeight - 12) < 8) return;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
+
+  if (menuOpen && window.bootstrap) {
     const collapse = window.bootstrap.Collapse.getInstance(navMenu);
     if (collapse) collapse.hide();
+    // wait for collapse animation so layout is stable before scrolling
+    window.setTimeout(doScroll, 320);
+  } else {
+    doScroll();
   }
-
-  if (href === '#home') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
-
-  if (Math.abs(target.getBoundingClientRect().top) < 8) return;
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
