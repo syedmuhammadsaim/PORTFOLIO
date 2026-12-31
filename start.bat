@@ -9,12 +9,20 @@ if not exist "dist\index.html" (
 echo Starting portfolio server...
 start "" /min cmd /c "node server.mjs"
 
-if exist "backend\main.py" (
-  echo Starting AI assistant...
-  start "" /min "%~dp0backend\start-backend.bat"
-)
+if not exist "backend\main.py" goto backenddone
+echo Starting AI assistant...
+start "" /min "%~dp0backend\start-backend.bat"
+set /a tries=0
+:waitbackend
+curl -s -m 1 http://127.0.0.1:8000/api/health >nul 2>&1
+if not errorlevel 1 goto backenddone
+set /a tries+=1
+if %tries% geq 15 goto backenddone
+timeout /t 1 /nobreak >nul
+goto waitbackend
+:backenddone
 
-timeout /t 3 /nobreak >nul
+timeout /t 1 /nobreak >nul
 
 set "URL=http://127.0.0.1:4173/"
 set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"

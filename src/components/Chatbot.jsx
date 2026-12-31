@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { localAnswer, isProjectInquiry as checkProjectInquiry, WHATSAPP_URL } from '../utils/assistantFallback.js';
 
 const API_BASE = (import.meta.env.VITE_CHATBOT_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-const WHATSAPP_URL = 'https://wa.me/923378034564?text=Hello%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20development%20project.';
 
 const SUGGESTED = [
   "What are Saim's main skills?",
@@ -33,10 +33,7 @@ export default function Chatbot() {
     if (open && inputRef.current) inputRef.current.focus();
   }, [open]);
 
-  const isProjectInquiry = (text) => {
-    const t = text.toLowerCase();
-    return ['website', 'app', 'application', 'chatbot', 'agent', 'develop', 'build', 'create', 'project', 'software', 'freelance', 'hire', 'make me'].some(k => t.includes(k));
-  };
+  const isProjectInquiry = (text) => checkProjectInquiry(text);
 
   const send = async (text) => {
     const msg = (text || input).trim();
@@ -47,18 +44,26 @@ export default function Chatbot() {
     setTyping(true);
     try {
       const history = messages.filter(m => m.role === 'user' || m.role === 'assistant').map(m => ({ role: m.role, content: m.text }));
-      const res = await fetch(`${API_BASE}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg, history }),
-      });
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 12000);
+      let res;
+      try {
+        res = await fetch(`${API_BASE}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg, history }),
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeout);
+      }
       if (!res.ok) throw new Error('bad response');
       const data = await res.json();
       const showWhatsapp = !!(data.whatsapp_url) || isProjectInquiry(msg);
       setMessages(prev => [...prev, { role: 'assistant', text: data.reply || 'Sorry, I could not answer that.', time: new Date(), whatsapp: showWhatsapp }]);
     } catch (e) {
       const showWhatsapp = isProjectInquiry(msg);
-      setMessages(prev => [...prev, { role: 'assistant', text: 'I could not reach the assistant right now. Please try again or contact Saim directly.', time: new Date(), whatsapp: showWhatsapp }]);
+      setMessages(prev => [...prev, { role: 'assistant', text: localAnswer(msg), time: new Date(), whatsapp: showWhatsapp }]);
     } finally {
       setTyping(false);
     }
