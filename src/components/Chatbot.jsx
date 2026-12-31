@@ -4,7 +4,7 @@ const API_BASE = (import.meta.env.VITE_CHATBOT_API_URL || 'http://127.0.0.1:8000
 const WHATSAPP_URL = 'https://wa.me/923378034564?text=Hello%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20development%20project.';
 
 const SUGGESTED = [
-  'What are Saim\u2019s main skills?',
+  "What are Saim's main skills?",
   'Tell me about NGEOS',
   'What projects has Saim built?',
   'What is his education?',
@@ -18,7 +18,7 @@ function fmtTime(d) {
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', text: 'Hi! I\u2019m Saim\u2019s Portfolio Assistant. Ask me anything about his skills, projects or development experience.', time: new Date(), whatsapp: false },
+    { role: 'assistant', text: "Hi! I'm the Saim AI Portfolio Assistant. Ask me anything about his skills, projects or development experience.", time: new Date(), whatsapp: false },
   ]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -74,12 +74,12 @@ export default function Chatbot() {
         <i className={`bi ${open ? 'bi-x-lg' : 'bi-chat-dots-fill'}`}></i>
       </button>
       {open && (
-        <div className="chatbot-window" role="dialog" aria-label="Portfolio assistant">
+        <div className="chatbot-window" role="dialog" aria-label="Saim AI Portfolio Assistant">
           <div className="chatbot-header">
             <div className="chatbot-header-info">
               <span className="chatbot-avatar"><i className="bi bi-robot"></i></span>
               <div>
-                <div className="chatbot-title">Saim\u2019s Portfolio Assistant</div>
+                <div className="chatbot-title">Saim AI Portfolio Assistant</div>
                 <div className="chatbot-status">Online</div>
               </div>
             </div>

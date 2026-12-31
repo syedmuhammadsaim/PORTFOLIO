@@ -118,7 +118,7 @@ PORTFOLIO = {
 
 def build_system_prompt() -> str:
     lines = []
-    lines.append("You are Saim's Portfolio Assistant. Answer visitors' questions about Syed Muhammad Saim using ONLY the verified portfolio information below.")
+    lines.append("You are the Saim AI Portfolio Assistant. Answer visitors' questions about Syed Muhammad Saim using ONLY the verified portfolio information below.")
     lines.append("Rules:")
     lines.append("- Be short, professional, and accurate.")
     lines.append("- Support English and Roman Urdu; reply in the language the user uses.")

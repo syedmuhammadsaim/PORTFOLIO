@@ -8,7 +8,13 @@ if not exist "dist\index.html" (
 
 echo Starting portfolio server...
 start "" /min cmd /c "node server.mjs"
-timeout /t 2 /nobreak >nul
+
+if exist "backend\main.py" (
+  echo Starting AI assistant...
+  start "" /min "%~dp0backend\start-backend.bat"
+)
+
+timeout /t 3 /nobreak >nul
 
 set "URL=http://127.0.0.1:4173/"
 set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"

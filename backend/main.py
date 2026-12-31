@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from knowledge import SYSTEM_PROMPT, WHATSAPP_URL, fallback_answer, is_project_inquiry
 from llm import active_provider, chat_completion
 
-app = FastAPI(title="Saim Portfolio Assistant", version="1.0.0")
+app = FastAPI(title="Saim AI Portfolio Assistant", version="1.0.0")
 
 # CORS: allow portfolio origins (override via env)
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "*").split(",")

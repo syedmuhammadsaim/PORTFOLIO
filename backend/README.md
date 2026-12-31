@@ -1,4 +1,4 @@
-# Portfolio Assistant Backend (FastAPI + Google Gemini)
+# Saim AI Portfolio Assistant Backend (FastAPI + Google Gemini)
 
 ## Setup
 1. Create a virtual environment and install dependencies:
