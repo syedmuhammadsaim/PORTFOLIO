@@ -13,6 +13,8 @@ Personal portfolio website for **Syed Muhammad Saim**, a Full Stack & AI Develop
 
 ![Portfolio screenshot](assets/screenshots/portfolio.png)
 
+</div>
+
 ## About
 
 This portfolio showcases my projects, technical skills, education, certifications and contact details. It is built with React and Vite and deployed on Vercel.
@@ -64,5 +66,3 @@ npm run build
 - GitHub: https://github.com/syedmuhammadsaim
 - LinkedIn: https://www.linkedin.com/in/syed-muhammad-saim-dev/
 - Google Developer Profile: https://g.dev/syedmuhammadsaim
-
-</div>
