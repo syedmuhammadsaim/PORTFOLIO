@@ -34,9 +34,6 @@ export default function Footer() {
         </div>
       </footer>
 
-      <a className="whatsapp-float" href="https://wa.me/923378034564?text=Hello%20Saim%2C%20I%20found%20your%20portfolio%20and%20want%20to%20talk." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-        <i className="bi bi-whatsapp"></i>
-      </a>
     </>
   );
 }
