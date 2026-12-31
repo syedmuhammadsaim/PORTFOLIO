@@ -1,12 +1,31 @@
 # Syed Muhammad Saim — Portfolio
 
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
+[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+
 Personal portfolio website for **Syed Muhammad Saim**, a Full Stack & AI Developer from Karachi, Pakistan.
 
 **Live website:** [https://dist-lemon-eight-4lirnuihou.vercel.app](https://dist-lemon-eight-4lirnuihou.vercel.app)
 
 ## Preview
 
-![Portfolio homepage](assets/screenshots/portfolio-home.png)
+### Home
+
+![Portfolio home section](assets/screenshots/hero.png)
+
+### Projects
+
+![Portfolio projects section](assets/screenshots/projects.png)
+
+### Skills and About
+
+![Portfolio skills section](assets/screenshots/about-skills.png)
+
+### Contact
+
+![Portfolio contact section](assets/screenshots/contact.png)
 
 ## About
 
