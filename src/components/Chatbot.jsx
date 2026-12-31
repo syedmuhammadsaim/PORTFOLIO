@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { localAnswer, isProjectInquiry as checkProjectInquiry, WHATSAPP_URL } from '../utils/assistantFallback.js';
+import { formatMessage } from '../utils/formatMessage.jsx';
 
 const API_BASE = (import.meta.env.VITE_CHATBOT_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 
@@ -96,7 +97,7 @@ export default function Chatbot() {
             {messages.map((m, i) => (
               <div key={i} className={`chatbot-msg ${m.role}`}>
                 <div className="chatbot-bubble">
-                  <div className="chatbot-text">{m.text}</div>
+                  <div className="chatbot-text">{m.role === 'assistant' ? formatMessage(m.text) : m.text}</div>
                   {m.role === 'assistant' && m.whatsapp && (
                     <a className="chatbot-wa-btn" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                       <i className="bi bi-whatsapp"></i> Contact Me on WhatsApp
