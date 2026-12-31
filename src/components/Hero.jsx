@@ -266,15 +266,9 @@ export default function Hero() {
               <a href="https://wa.me/923378034564?text=Hello%20Saim%2C%20I%20found%20your%20portfolio%20and%20want%20to%20talk." target="_blank" rel="noopener noreferrer" className="btn-emerald">
                 <i className="bi bi-whatsapp"></i> WhatsApp Me
               </a>
-              <a href="Saim-Portfolio.zip" className="btn-outline" download="Saim-Portfolio.zip">
-                <i className="bi bi-download"></i> Download App
-              </a>
               <a href="assets/cv.pdf" className="btn-outline" download="Syed_Muhammad_Saim_CV.pdf">
                 <i className="bi bi-file-earmark-person"></i> Download CV
               </a>
-              <button className="btn-outline" type="button" onClick={handleInstall} style={{ display: installPrompt ? 'inline-flex' : 'none' }}>
-                <i className="bi bi-window"></i> Install App
-              </button>
               <a href="#contact" className="btn-outline" onClick={handleAnchorClick}>
                 <i className="bi bi-envelope"></i> Contact Me
               </a>

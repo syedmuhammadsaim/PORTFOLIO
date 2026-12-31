@@ -397,7 +397,7 @@
       align-items: center;
       animation: fadeUp 0.8s 0.25s both;
       padding: 0;
-      margin-top: 0;
+      margin-top: -24px;
     }
     .id-card {
       position: relative;
@@ -668,7 +668,7 @@
       .hero-title .emerald-line { margin-left: auto; margin-right: auto; }
       .hero-desc { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
-      .hero-visual { margin-top: 40px; }
+      .hero-visual { margin-top: 20px; }
     }
     @media (max-width: 420px) {
       .id-card { width: 100%; }
