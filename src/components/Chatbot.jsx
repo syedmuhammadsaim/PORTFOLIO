@@ -16,23 +16,111 @@ function fmtTime(d) {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
+const STORAGE_KEY = 'saim-chat-history-v1';
+const STORAGE_SCROLL = 'saim-chat-scroll-v1';
+
+function loadScroll() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_SCROLL);
+    if (raw === null) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveScroll(top) {
+  try {
+    window.localStorage.setItem(STORAGE_SCROLL, String(Math.max(0, Math.round(top))));
+  } catch {
+    // storage can be full or disabled
+  }
+}
+
+const DEFAULT_MESSAGES = [
+  { role: 'assistant', text: "Hi! I'm the Saim AI Portfolio Assistant. Ask me anything about his skills, projects or development experience.", time: new Date(), whatsapp: false },
+];
+
+function loadMessages() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_MESSAGES;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved) || saved.length === 0) return DEFAULT_MESSAGES;
+    return saved
+      .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.text === 'string')
+      .map(m => ({ role: m.role, text: m.text, time: new Date(m.time || Date.now()), whatsapp: !!m.whatsapp }));
+  } catch {
+    return DEFAULT_MESSAGES;
+  }
+}
+
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    { role: 'assistant', text: "Hi! I'm the Saim AI Portfolio Assistant. Ask me anything about his skills, projects or development experience.", time: new Date(), whatsapp: false },
-  ]);
+  const [messages, setMessages] = useState(loadMessages);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef(null);
+  const savedScrollRef = useRef(loadScroll());
+  const saveRafRef = useRef(0);
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-100)));
+    } catch {
+      // storage can be full or disabled; chat still works in memory
+    }
+  }, [messages]);
+
+  // New messages and the typing bubble always scroll to the newest message.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!open || !el) return;
+    el.scrollTop = el.scrollHeight;
+    savedScrollRef.current = el.scrollTop;
+    saveScroll(el.scrollTop);
   }, [messages, typing]);
 
+  // On open: lock the page scroll, focus the input, and restore the exact
+  // scroll position where the user left the chat (also after a page reload).
   useEffect(() => {
-    if (open && inputRef.current) inputRef.current.focus();
+    const root = document.documentElement;
+    if (!open) return undefined;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    if (inputRef.current) inputRef.current.focus();
+
+    const restore = () => {
+      const el = scrollRef.current;
+      if (!el) return;
+      const target = savedScrollRef.current;
+      const max = Math.max(0, el.scrollHeight - el.clientHeight);
+      el.scrollTop = target === null ? max : Math.min(target, max);
+    };
+
+    restore();
+    const raf1 = window.requestAnimationFrame(restore);
+    const raf2 = window.requestAnimationFrame(() => window.requestAnimationFrame(restore));
+    const timer = window.setTimeout(restore, 200);
+
+    return () => {
+      root.style.overflow = prevOverflow;
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(timer);
+    };
   }, [open]);
+
+  useEffect(() => () => window.cancelAnimationFrame(saveRafRef.current), []);
+
+  const onMessagesScroll = (e) => {
+    const top = e.currentTarget.scrollTop;
+    savedScrollRef.current = top;
+    window.cancelAnimationFrame(saveRafRef.current);
+    saveRafRef.current = window.requestAnimationFrame(() => saveScroll(top));
+  };
 
   const isProjectInquiry = (text) => checkProjectInquiry(text);
 
@@ -63,8 +151,9 @@ export default function Chatbot() {
       const showWhatsapp = !!(data.whatsapp_url) || isProjectInquiry(msg);
       setMessages(prev => [...prev, { role: 'assistant', text: data.reply || 'Sorry, I could not answer that.', time: new Date(), whatsapp: showWhatsapp }]);
     } catch (e) {
-      const showWhatsapp = isProjectInquiry(msg);
-      setMessages(prev => [...prev, { role: 'assistant', text: localAnswer(msg), time: new Date(), whatsapp: showWhatsapp }]);
+      const fallbackText = localAnswer(msg);
+      const showWhatsapp = isProjectInquiry(msg) || /whatsapp/i.test(fallbackText);
+      setMessages(prev => [...prev, { role: 'assistant', text: fallbackText, time: new Date(), whatsapp: showWhatsapp }]);
     } finally {
       setTyping(false);
     }
@@ -77,7 +166,7 @@ export default function Chatbot() {
   return (
     <>
       <button className="chatbot-toggle" type="button" aria-label="Open chat" onClick={() => setOpen(o => !o)}>
-        <i className={`bi ${open ? 'bi-x-lg' : 'bi-chat-dots-fill'}`}></i>
+        <i className={`bi ${open ? 'bi-x-lg' : 'bi-robot'}`}></i>
       </button>
       {open && (
         <div className="chatbot-window" role="dialog" aria-label="Saim AI Portfolio Assistant">
@@ -93,7 +182,11 @@ export default function Chatbot() {
               <i className="bi bi-x-lg"></i>
             </button>
           </div>
-          <div className="chatbot-messages" ref={scrollRef}>
+          <div
+            className="chatbot-messages"
+            ref={scrollRef}
+            onScroll={onMessagesScroll}
+          >
             {messages.map((m, i) => (
               <div key={i} className={`chatbot-msg ${m.role}`}>
                 <div className="chatbot-bubble">

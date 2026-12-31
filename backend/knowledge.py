@@ -122,6 +122,9 @@ def build_system_prompt() -> str:
     lines.append("Rules:")
     lines.append("- Be short, professional, and accurate.")
     lines.append("- Support English and Roman Urdu; reply in the language the user uses.")
+    lines.append("- LANGUAGE RULE: If the user writes Roman Urdu (Urdu words in Latin letters, like 'kya haal hai', 'mujhe batao', 'baat suno meri'), answer ONLY in Roman Urdu. Do not answer in English. Keep names, technologies, URLs and certificate names as they are.")
+    lines.append("- If the user writes English, answer in English. If the user mixes Roman Urdu with English words, answer in Roman Urdu.")
+    lines.append("- Write clean, short Roman Urdu. Use simple words and short sentences. Do not use Urdu script (Arabic letters).")
     lines.append("- Never invent personal info, skills, experience, features, or achievements.")
     lines.append("- If information is unavailable, politely say the visitor can contact Saim directly.")
     lines.append("- For project development inquiries (website, app, AI agent, chatbot, software), politely suggest discussing directly with Saim and provide the WhatsApp contact link; do not show any phone number.")
@@ -170,46 +173,122 @@ def build_system_prompt() -> str:
     return "\n".join(lines)
 
 
+ROMAN_STRONG = {
+    "kya", "kia", "hai", "hain", "mujhe", "mera", "meri", "mere", "aap", "ap", "apka", "apki", "apke",
+    "apna", "apni", "apne", "batao", "bata", "bataye", "batade", "batado", "kaise", "kaisa", "kese",
+    "karo", "kro", "karna", "karte", "karta", "karti", "kar", "nahi", "nahin", "nai", "hoon", "hun",
+    "raha", "rahi", "rahe", "rha", "rhi", "kaun", "kon", "kyun", "kyu", "suno", "baat", "salam",
+    "assalam", "theek", "thik", "acha", "achha", "chahiye", "chahie", "banwana", "banwani", "banao",
+    "banana", "banade", "banado", "hunar", "parhai", "padhai", "taleem", "tajurba", "rabta", "taaruf",
+    "kaam", "kahan", "kitna", "kitne", "hoga", "hogi", "wala", "wali", "wale", "tum", "tera", "teri",
+    "mai", "ho", "hu", "kr", "kuch", "sab", "bhi", "yaar", "bhai", "shukriya", "bataen",
+}
+
+ROMAN_WEAK = {
+    "ka", "ki", "ke", "ko", "se", "me", "mein", "par", "to", "na", "aur", "ye", "yeh", "wo", "woh",
+    "is", "us", "kisi", "kise", "matlab", "abhi", "phir", "hy", "plz",
+}
+
+
+def is_roman_urdu(text: str) -> bool:
+    words = "".join(c if (c.isalnum() or c.isspace()) else " " for c in text.lower()).split()
+    strong = sum(1 for w in words if w in ROMAN_STRONG)
+    weak = sum(1 for w in words if w in ROMAN_WEAK)
+    return strong >= 1 or weak >= 2
+
+
 def is_project_inquiry(text: str) -> bool:
-    t = text.lower()
-    keywords = [
-        "website", "web site", "app", "application", "chatbot", "ai agent", "agent",
-        "develop", "development", "build", "create", "project", "software", "freelance",
-        "hire", "work for me", "make me", "mujhe", "banana", "banao", "develop karo",
+    t = " " + "".join(c if (c.isalnum() or c.isspace()) else " " for c in text.lower()) + " "
+    t = " ".join(t.split())
+    direct = [
+        "work for me", "hire you", "hire saim", "freelance", "kaam chahiye", "kaam karwana",
+        "banwana", "banwani", "bana do", "banade", "banado", "banwa do", "develop karo",
+        "make me", "build me", "create me", "need a website", "need a app", "website chahiye",
+        "app chahiye", "chatbot chahiye", "software chahiye", "bana sakte", "bana sakta",
+        "bana den", "banwana hai", "banwani hai", "banwana chahta", "banwana chahti",
     ]
-    return any(k in t for k in keywords)
+    if any(k in t for k in direct):
+        return True
+    service = ["website", "web site", "app", "application", "chatbot", "chat bot", "ai agent", "software", "project", "game"]
+    intent = ["develop", "development", "build", "create", "make", "hire", "banwana", "banwani", "banao", "banade", "banado", "banana", "bana", "chahiye", "chahie", "karwana", "karwani"]
+    trimmed = t.strip()
+    has_service = any(trimmed == s or f" {s} " in t for s in service)
+    return has_service and any(k in t for k in intent)
+
+
+def _skill_lines() -> str:
+    return "\n".join(f"- **{k}:** " + ", ".join(v) for k, v in PORTFOLIO["skills"].items())
+
+
+def _contact_block(ru: bool) -> str:
+    p = PORTFOLIO
+    intro = "Aap Saim se in tareeqon se rabta kar sakte hain:" if ru else "You can contact Saim in these ways:"
+    wa = "Project ki baat ke liye WhatsApp par message karein" if ru else "For project discussions, message on WhatsApp"
+    return (f"{intro}\n\n- **Email:** {p['email']}\n- **GitHub:** {p['github']}\n- **LinkedIn:** {p['linkedin']}\n"
+            f"- **WhatsApp:** [{wa}]({p['whatsapp_url']})")
 
 
 def fallback_answer(text: str) -> str:
     """Rule-based answer when no LLM key is configured."""
     t = text.lower().strip()
+    padded = " " + t + " "
+    ru = is_roman_urdu(text)
     p = PORTFOLIO
+
+    if any(k in padded for k in ["thank", "thanks", "shukriya", "jazak", "thnx", "thanx"]):
+        return ("Koi baat nahi! Agar aap ka koi aur sawal ho to zaroor poochein." if ru
+                else "You are welcome! If you have any other question, feel free to ask.")
+    greetings = ["hello", "hi ", "hi!", "hey", "salam", "assalam", "good morning", "good evening", "good afternoon", "kaise ho", "kesi ho", "kese ho", "kaisa hai", "kya haal", "kya chal raha", "how are you"]
+    if any(k in padded for k in greetings) and len(t.split()) <= 6:
+        return ("Wa alaikum salam! Main theek hoon, shukriya. Main Saim AI Portfolio Assistant hoon. "
+                "Aap Saim ki skills, projects ya tajurba ke baare me pooch sakte hain." if ru
+                else "Hello! I am fine, thank you. I am the Saim AI Portfolio Assistant. Ask me about Saim's skills, projects or experience.")
     if is_project_inquiry(t):
-        return ("I'd be happy to help you discuss your project with Saim directly. "
-                "You can reach him on WhatsApp using the link below.")
-    if "skill" in t or "tech" in t or "stack" in t:
-        parts = [f"{k}: " + ", ".join(v) for k, v in p["skills"].items()]
-        return "Saim's skills include " + "; ".join(parts) + "."
-    if "education" in t or "study" in t or "degree" in t or "diploma" in t:
-        return "Education: " + "; ".join(f"{e['level']} at {e['institute']} ({e['qualification']}, {e['status']})" for e in p["education"]) + "."
-    if "certif" in t:
-        return "Certifications: " + "; ".join(f"{c['name']} by {c['issuer']}" for c in p["certifications"]) + "."
-    if "contact" in t or "email" in t or "whatsapp" in t or "linkedin" in t or "github" in t:
-        return ("You can contact Saim via email (" + p["email"] + "), GitHub, LinkedIn, or WhatsApp. "
-                "For project discussions, use the WhatsApp link.")
+        return ("Zaroor! Saim aap ke project par baat karna chahenge. Aap neeche diye gaye WhatsApp link se un se seedha rabta kar sakte hain." if ru
+                else "I'd be happy to help you discuss your project with Saim directly. You can reach him on WhatsApp using the link below.")
     for pr in p["projects"]:
         if pr["name"].lower() in t:
-            return (f"{pr['name']}: {pr['overview']} Technologies: {pr['technologies']}. "
-                    f"Live demo: {pr['live']}. GitHub: {pr['github']}.")
+            return (f"**{pr['name']}**\n\n{pr['overview']}\n\n**Technologies:** {pr['technologies']}\n\n"
+                    f"**Live demo:** {pr['live']}\n\n**GitHub:** {pr['github']}")
+    if any(k in t for k in ["skill", "tech", "stack", "hunar", "kya aata", "kya janta", "kya jaanta", "kya aati"]):
+        head = "**Saim ki skills**" if ru else "**Saim's skills**"
+        return f"{head}\n\n{_skill_lines()}"
+    if any(k in t for k in ["education", "study", "degree", "diploma", "taleem", "parhai", "padhai", "school", "college", "university", "kahan se padha", "kya parha"]):
+        if ru:
+            return ("**Taleem**\n\n- **Intermediate:** Karachi Institute — Intermediate Education (12th Year). Result ka intezar hai (abhi jaari hai).\n"
+                    "- **Diploma:** Aptech Learning, Main Branch Karachi — ACCP AI Diploma (Advanced Certificate in Computer Programming). Abhi jaari hai.")
+        return ("**Education**\n\n- **Intermediate:** Karachi Institute — Intermediate Education (12th Year), Result Awaited (In Progress).\n"
+                "- **Diploma:** Aptech Learning, Main Branch Karachi — ACCP AI Diploma (Advanced Certificate in Computer Programming), Currently Developing.")
+    if "certif" in t:
+        return ("**Certificates**\n\n- **HackerRank:** C# (C Sharp) Skill Certificate\n- **HackerRank:** SQL Skill Certificate\n"
+                "- **Google:** Google Developer Program, Level 2 Member")
+    if any(k in t for k in ["contact", "email", "whatsapp", "linkedin", "github", "rabta", "reach", "phone", "mobile", "number"]):
+        return _contact_block(ru)
     if "project" in t:
         names = ", ".join(pr["name"] for pr in p["projects"])
-        return "Saim's projects are: " + names + ". Ask about any one for details."
-    if "about" in t or "who" in t or "saim" in t:
+        if ru:
+            return f"**Saim ke projects**\n\n{names}\n\nKisi bhi project ka naam likhein, main us ki tafseel bata dunga."
+        return f"**Saim's projects**\n\n{names}\n\nAsk about any one for details."
+    if any(k in t for k in ["experience", "freelance", "tajurba", "internship", "job", "kaam karte"]):
+        return ("Saim ne NGEOS, CODE-SCOPE, MAP-MIND, AIDEN aur RYDER-CALLIX jaise projects khud banaye hain. "
+                "Saim freelance development bhi karte hain aur client ki zarurat ke mutabiq web solutions banate hain." if ru
+                else "Saim has independent project development experience (NGEOS, CODE-SCOPE, MAP-MIND, AIDEN, RYDER-CALLIX) and freelance development work for clients.")
+    if any(k in t for k in ["are you ai", "are you a bot", "are you a robot", "who are you", "who made you", "ai ho", "bot ho", "robot ho", "kaun ho", "kon ho", "kisne banaya", "kis ne banaya", "tum kya ho", "aap kya ho", "tum kaun", "aap kaun", "tumhe kisne", "kaun banaya", "kon banaya", "kis ne banaya"]):
+        return ("Main Saim AI Portfolio Assistant hoon. Main Saim ke portfolio ke baare me sawalon ka jawab deta hoon. "
+                "Aap un ki skills, projects, taleem ya rabte ke baare me pooch sakte hain." if ru
+                else "I am the Saim AI Portfolio Assistant. I answer questions about Saim's portfolio. Ask me about his skills, projects, education or contact details.")
+    if any(k in t for k in ["about", "who", "saim", "kaun", "kon", "taaruf", "naam", "name", "intro", "tum", "aap", "apne bare", "khud"]):
+        if ru:
+            return ("Syed Muhammad Saim ek Full Stack Developer aur AI Developer hain. Wo modern web applications aur AI solutions banate hain. "
+                    "Wo C#, ASP.NET Core, Python, JavaScript, React aur SQL databases ke sath kaam karte hain.")
         return " ".join(p["about"][:3])
-    if "experience" in t or "freelance" in t:
-        return ("Saim has independent project development experience (NGEOS, CODE-SCOPE, MAP-MIND, AIDEN, RYDER-CALLIX) "
-                "and freelance development work for clients.")
-    return ("I'm not sure about that. You can contact Saim directly for more details using the WhatsApp link.")
+    if ru:
+        return ("Ji bataiye! Main Saim ke baare me in cheezon ki maloomat de sakta hoon:\n\n- Skills aur technologies\n"
+                "- Projects (NGEOS, CODE-SCOPE, MAP-MIND, AIDEN, RYDER-CALLIX)\n- Taleem aur certificates\n"
+                "- Tajurba aur freelance kaam\n- Rabte ka tareeqa\n\nAap koi bhi sawal poochein. Ya Saim se seedha WhatsApp par baat karein.")
+    return ("I can help with these topics about Saim:\n\n- Skills and technologies\n"
+            "- Projects (NGEOS, CODE-SCOPE, MAP-MIND, AIDEN, RYDER-CALLIX)\n- Education and certifications\n"
+            "- Experience and freelance work\n- Contact details\n\nAsk any question, or contact Saim directly on WhatsApp.")
 
 
 WHATSAPP_URL = PORTFOLIO["whatsapp_url"]

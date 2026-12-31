@@ -82,7 +82,10 @@ async def chat(req: ChatRequest, request: Request):
             reply = "The assistant is temporarily unavailable. Please try again in a moment or contact Saim directly."
             provider = "fallback"
         except Exception:
-            reply = "The assistant is temporarily unavailable. Please try again in a moment or contact Saim directly."
+            from knowledge import is_roman_urdu
+            reply = ("Assistant abhi thodi der ke liye band hai. Dobara koshish karein ya Saim se seedha WhatsApp par rabta karein."
+                     if is_roman_urdu(user_text)
+                     else "The assistant is temporarily unavailable. Please try again in a moment or contact Saim directly.")
             provider = "fallback"
     else:
         reply = fallback_answer(user_text)

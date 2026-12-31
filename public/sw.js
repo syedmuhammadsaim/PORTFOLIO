@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saim-portfolio-v3';
+const CACHE_NAME = 'saim-portfolio-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
