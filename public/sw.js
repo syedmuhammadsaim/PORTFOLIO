@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saim-portfolio-v2';
+const CACHE_NAME = 'saim-portfolio-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,20 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+  var url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then(function (response) {
+        var clone = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put('./index.html', clone); });
+        return response;
+      }).catch(function () { return caches.match('./index.html'); })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       if (cached) return cached;
@@ -36,7 +50,7 @@ self.addEventListener('fetch', function (event) {
         var clone = response.clone();
         caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
         return response;
-      }).catch(function () { return caches.match('./index.html'); });
+      });
     })
   );
 });

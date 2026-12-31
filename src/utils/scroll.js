@@ -11,6 +11,11 @@ export function handleAnchorClick(e) {
     if (collapse) collapse.hide();
   }
 
+  if (href === '#home') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
   if (Math.abs(target.getBoundingClientRect().top) < 8) return;
   target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
