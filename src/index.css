@@ -670,17 +670,22 @@
       gap: 8px;
       font-size: 0.76rem;
       font-weight: 600;
-      z-index: 4;
+      z-index: 1;
       animation: floatBadge 6s ease-in-out infinite;
       color: var(--text);
     }
     .float-badge i { color: var(--primary); font-size: 1rem; }
-    .fb-1 { top: 10%; left: -6%; animation-delay: 0s; }
-    .fb-2 { bottom: 18%; right: -6%; animation-delay: -2s; }
-    .fb-3 { bottom: 4%; left: 2%; animation-delay: -4s; }
+    .fb-1 { top: 10%; left: -86px; animation-delay: 0s; }
+    .fb-2 { bottom: 20%; right: -105px; animation-delay: -2s; }
+    .fb-3 { bottom: 5%; left: -118px; animation-delay: -4s; }
     @keyframes floatBadge {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
+    }
+    @media (min-width: 992px) and (max-width: 1199px) {
+      .fb-1 { left: -72px; }
+      .fb-2 { right: -34px; }
+      .fb-3 { left: -92px; }
     }
     @media (max-width: 991px) {
       .hero { padding: 28px 0 72px; text-align: center; }
@@ -688,8 +693,8 @@
       .hero-desc { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
       .hero-visual { margin-top: 40px; }
-      .fb-1 { left: -2%; top: 4%; }
-      .fb-2 { right: -2%; }
+      .fb-1 { left: -7%; top: 4%; }
+      .fb-2 { right: -7%; }
       .fb-3 { display: none; }
     }
     @media (max-width: 420px) {
